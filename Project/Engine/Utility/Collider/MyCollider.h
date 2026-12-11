@@ -25,6 +25,12 @@ namespace MyCollider {
 		ColliderManager::GetInstance().RemoveCollider(name);
 	}
 
+	/// @brief 再配置後の座標で連続衝突判定の開始座標を更新
+	/// @param name 再配置したコライダーの識別名
+	inline void ResetPreviousPosition(const std::string& name) {
+		ColliderManager::GetInstance().ResetPreviousPosition(name);
+	}
+
 	/// @brief 衝突ルールを登録する（初期化時に呼ぶ、Enemy vs Enemy も可能）
 	/// @param tagA グループA
 	/// @param tagB グループB

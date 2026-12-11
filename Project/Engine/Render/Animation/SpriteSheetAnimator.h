@@ -15,6 +15,9 @@ namespace MadoEngine {
 	/// @brief 描画オブジェクトから独立したシートの再生状態とUV範囲の管理
 	class SpriteSheetAnimator final {
 	public:
+		/// @brief 未設定の停止状態で初期化
+		SpriteSheetAnimator() noexcept;
+
 		/// @brief 再生設定を検証して先頭コマで停止
 		/// @param settings 横と縦のコマ数、表示間隔、ループ設定
 		/// @return 設定が有効な場合はtrue
@@ -57,29 +60,36 @@ namespace MadoEngine {
 
 		/// @brief 再生中か判定
 		/// @return 再生中の場合はtrue
-		bool IsPlaying() const { return state_ == State::Playing; }
+		bool IsPlaying() const;
 
 		/// @brief 一時停止中か判定
 		/// @return 一時停止中の場合はtrue
-		bool IsPaused() const { return state_ == State::Paused; }
+		bool IsPaused() const;
 
 		/// @brief 非ループ再生が終了したか判定
 		/// @return 最終コマの表示時間まで完了した場合はtrue
-		bool IsFinished() const { return state_ == State::Finished; }
+		bool IsFinished() const;
 
 	private:
-		enum class State {
-			Stopped,
-			Playing,
-			Paused,
-			Finished,
-		};
+		class PlaybackState;
+		class StoppedState;
+		class PlayingState;
+		class PausedState;
+		class FinishedState;
+
+		static const StoppedState stoppedState_;
+		static const PlayingState playingState_;
+		static const PausedState pausedState_;
+		static const FinishedState finishedState_;
+
+		/// @brief 表示コマと再生時刻を先頭へ復元
+		void Rewind();
 
 		SpriteSheetAnimationSettings settings_{};
 		double elapsedTime_ = 0.0;
 		std::uint32_t frameCount_ = 1;
 		std::uint32_t currentFrame_ = 0;
-		State state_ = State::Stopped;
+		const PlaybackState* state_;
 		bool isConfigured_ = false;
 	};
 

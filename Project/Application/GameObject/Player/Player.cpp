@@ -270,6 +270,9 @@ namespace Player {
 		const Sphere movementCollider = CreateSpawnMovementCollider(groundPosition);
 		transform_.translate = movementCollider.center;
 		colliderShape_ = movementCollider;
+
+		// マップ再生成前の座標から新しい地形を横断する連続衝突の防止
+		MyCollider::ResetPreviousPosition("PlayerMovementSphere");
 		lastMoveInput_ = {};
 		lastDeltaTime_ = 0.0f;
 		movement_.Initialize();

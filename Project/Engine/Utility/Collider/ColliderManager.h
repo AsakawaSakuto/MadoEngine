@@ -76,6 +76,10 @@ public:
 	/// @brief コライダーを削除する（デストラクタで必ず呼ぶ）
 	void RemoveCollider(const std::string& name);
 
+	/// @brief 再配置後の座標で連続衝突判定の開始座標を更新
+	/// @param name 再配置したコライダーの識別名
+	void ResetPreviousPosition(const std::string& name);
+
 	/// @brief 登録されているすべてのコライダーを削除
 	void RemoveColliderAll();
 
@@ -230,8 +234,20 @@ private:
 	/// @param targetTag 総当たり時の比較対象となる静的地形タグ
 	/// @param outCandidates BVH検索で見つかった候補の出力先
 	void QueryStaticTerrainBVH(const AABB& bounds, CollisionTag targetTag, std::vector<const std::string*>& outCandidates);
-	void ProcessCollisionPair(ColliderInfo& a, ColliderInfo& b, const CollisionRule& rule);
+	/// @brief 衝突ペアの判定と解決
+	/// @param a コライダーA
+	/// @param b コライダーB
+	/// @param rule 衝突ペアの設定
+	/// @param isSweptHit 連続衝突が確定済みの場合はtrue
+	void ProcessCollisionPair(ColliderInfo& a, ColliderInfo& b, const CollisionRule& rule, bool isSweptHit = false);
+
 	void ProcessStaticTerrainPair(std::vector<ColliderInfo*>& dynamicList, CollisionTag staticTag, const CollisionRule& rule);
+
+	/// @brief 検索範囲内で最初に接触する静的Slopeを取得
+	/// @param sphereInfo 移動するSphereのコライダー情報
+	/// @param hitTime 最初の衝突時刻の出力先
+	/// @return 最初に接触するSlopeのコライダー情報、見つからない場合はnullptr
+	ColliderInfo* FindEarliestSlopeHit(const ColliderInfo& sphereInfo, float& hitTime);
 
 	/// @brief 指定したタグのコライダー名一覧を取得
 	/// @param tag 検索対象の衝突タグ

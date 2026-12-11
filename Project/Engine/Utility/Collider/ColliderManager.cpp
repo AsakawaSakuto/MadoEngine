@@ -1,6 +1,7 @@
 #include "ColliderManager.h"
 #include "Utility/Logger/Logger.h"
 #include <algorithm>
+#include <array>
 #include <chrono>
 #include <cfloat>
 #include <cmath>
@@ -254,19 +255,6 @@ static bool CheckSweptSphereAABB(ColliderManager::ColliderInfo& sphereInfo, Coll
     return true;
 }
 
-/// @brief 指定時刻のSphereとSlopeが衝突しているか判定
-/// @param sphereInfo Sphereのコライダー情報
-/// @param slopeInfo Slopeのコライダー情報
-/// @param t 判定時刻
-/// @return 衝突していればtrue
-static bool IsSphereSlopeHitAtTime(ColliderManager::ColliderInfo& sphereInfo, ColliderManager::ColliderInfo& slopeInfo, float t) {
-    Sphere sphere = std::get<Sphere>(*(sphereInfo.pShape));
-    Slope slope = std::get<Slope>(*(slopeInfo.pShape));
-    sphere.center = LerpVector3(sphereInfo.previousPosition, *(sphereInfo.pPosition), t);
-    slope.center = LerpVector3(slopeInfo.previousPosition, *(slopeInfo.pPosition), t);
-    return Collision::IsHit(sphere, slope);
-}
-
 /// @brief Sphere中心からSlope上面までの法線方向距離を計算
 /// @param center Sphere中心座標
 /// @param slope 対象Slope
@@ -345,20 +333,6 @@ static bool TryGetSlopeTopPushVector(const Vector3& center, float radius, const 
     return true;
 }
 
-/// @brief 指定時刻のSphereがSlope上面に乗る接触か判定
-/// @param sphereInfo Sphereのコライダー情報
-/// @param slopeInfo Slopeのコライダー情報
-/// @param t 判定時刻
-/// @return 上面接触として扱える場合はtrue
-static bool IsSphereOnSlopeTopAtTime(ColliderManager::ColliderInfo& sphereInfo, ColliderManager::ColliderInfo& slopeInfo, float t) {
-    Sphere sphere = std::get<Sphere>(*(sphereInfo.pShape));
-    Slope slope = std::get<Slope>(*(slopeInfo.pShape));
-    sphere.center = LerpVector3(sphereInfo.previousPosition, *(sphereInfo.pPosition), t);
-    slope.center = LerpVector3(slopeInfo.previousPosition, *(slopeInfo.pPosition), t);
-
-    return IsSphereTouchingSlopeTop(sphere, slope, sphere.center, sphere.radius);
-}
-
 /// @brief Slope側面の接触を歩行用の継ぎ目として無視できるか判定
 /// @param center Sphere中心
 /// @param radius Sphere半径
@@ -373,99 +347,119 @@ static bool CanIgnoreSlopeSideSeam(const Vector3& center, float radius, const Sl
     return center.y >= supportCenterY - kSeamTolerance;
 }
 
-/// @brief SphereとSlopeの連続衝突判定
+/// @brief 線形の符号付き距離が非負となる範囲へ探索区間を制限
+/// @param distance 区間基準点での符号付き距離
+/// @param speed 時刻あたりの距離変化
+/// @param first 区間開始時刻の入出力先
+/// @param last 区間終了時刻の入出力先
+/// @return 区間が残る場合はtrue
+static bool ClipNonNegativeDistance(float distance, float speed, float& first, float& last) {
+    if (speed > 0.0f) {
+        first = std::max(first, -distance / speed);
+    } else if (speed < 0.0f) {
+        last = std::min(last, -distance / speed);
+    } else if (distance < 0.0f) {
+        return false;
+    }
+
+    return first <= last;
+}
+
+/// @brief SphereがSlopeの側面へ進入する時刻を取得
 /// @param sphereInfo Sphereのコライダー情報
 /// @param slopeInfo Slopeのコライダー情報
 /// @param hitTime 衝突時刻の出力先
-/// @return 連続衝突していればtrue
-static bool CheckSweptSphereSlope(ColliderManager::ColliderInfo& sphereInfo, ColliderManager::ColliderInfo& slopeInfo, float& hitTime) {
+/// @return 側面に進入する場合はtrue
+static bool CheckSweptSphereSlope(const ColliderManager::ColliderInfo& sphereInfo, const ColliderManager::ColliderInfo& slopeInfo, float& hitTime) {
     if (!sphereInfo.hasPreviousPosition || !slopeInfo.hasPreviousPosition ||
         !sphereInfo.pPosition || !slopeInfo.pPosition ||
         !sphereInfo.pShape || !slopeInfo.pShape) {
         return false;
     }
 
-    const Sphere& sphere = std::get<Sphere>(*(sphereInfo.pShape));
-    const Slope& slope = std::get<Slope>(*(slopeInfo.pShape));
-    Vector3 radius = { sphere.radius, sphere.radius, sphere.radius };
-    Vector3 slopeMin = slope.min;
-    slopeMin.y -= std::max(slope.bottomExtendY, 0.0f);
+    Sphere sphere = std::get<Sphere>(*(sphereInfo.pShape));
+    Slope slope = std::get<Slope>(*(slopeInfo.pShape));
 
-    Vector3 relativeStart = sphereInfo.previousPosition - slopeInfo.previousPosition;
-    Vector3 relativeEnd = *(sphereInfo.pPosition) - *(slopeInfo.pPosition);
-    Vector3 broadMin = slopeMin - radius;
-    Vector3 broadMax = slope.max + radius;
-    bool isStartInsideBroad = IsPointInsideAABB(relativeStart, broadMin, broadMax);
-
-    // Slopeの外接AABBで精密判定を行う時間区間を限定
-    SweptAABBHit broadHit = SweepPointAABB(relativeStart, relativeEnd, broadMin, broadMax);
-    if (!broadHit.isHit && !isStartInsideBroad) {
+    // Slopeの移動を相対座標に含め、上面から側面へ抜ける移動は既存の接地処理へ委譲
+    slope.center = {};
+    const Vector3 start = sphereInfo.previousPosition - slopeInfo.previousPosition;
+    const Vector3 end = *(sphereInfo.pPosition) - *(slopeInfo.pPosition);
+    const Vector3 move = end - start;
+    if (Collision::Detail::IsInsideSlopeXZ(slope, start)) {
         return false;
     }
 
-    float searchStart = [&]() {
-        if (isStartInsideBroad) {
-            return (0.0f);
-        } else {
-            return (broadHit.entryTime);
-        }
-    }();
-    float searchEnd = [&]() {
-        if (broadHit.isHit) {
-            return (broadHit.exitTime);
-        } else {
-            return (1.0f);
-        }
-    }();
-    if (searchEnd < searchStart) {
-        return false;
-    }
+    sphere.center = end;
+    const Vector3 min = slope.GetMinWorld();
+    const Vector3 max = slope.GetMaxWorld();
+    const double radiusSq = static_cast<double>(sphere.radius) * sphere.radius;
+    const auto closestXZ = [&min, &max](const Vector3& point) -> Vector3 {
+        return { std::clamp(point.x, min.x, max.x), 0.0f, std::clamp(point.z, min.z, max.z) };
+    };
 
-    if (IsSphereSlopeHitAtTime(sphereInfo, slopeInfo, searchStart)) {
-        hitTime = searchStart;
+    // XZ境界で区切ると最近接点の移動が区間内で線形になり、面と角を同じ二次式で判定可能
+    std::array<float, 6> times = { 0.0f, 1.0f };
+    size_t timeCount = 2;
+    for (const size_t axis : { 0u, 2u }) {
+        if (move[axis] == 0.0f) continue;
+        for (const float boundary : { min[axis], max[axis] }) {
+            const float time = (boundary - start[axis]) / move[axis];
+            if (time > 0.0f && time < 1.0f) times[timeCount++] = time;
+        }
+    }
+    std::sort(times.begin(), times.begin() + timeCount);
+
+    for (size_t i = 1; i < timeCount; ++i) {
+        const float segmentStart = times[i - 1];
+        const float duration = times[i] - segmentStart;
+        if (duration <= 0.0f) continue;
+        const Vector3 from = LerpVector3(start, end, segmentStart);
+        const Vector3 to = LerpVector3(start, end, times[i]);
+        const Vector3 closestFrom = closestXZ(from);
+        const Vector3 closestTo = closestXZ(to);
+        const Vector3 offset = { from.x - closestFrom.x, 0.0f, from.z - closestFrom.z };
+        const Vector3 offsetDelta = { to.x - closestTo.x - offset.x, 0.0f, to.z - closestTo.z - offset.z };
+        const double deltaX = offsetDelta.x;
+        const double deltaZ = offsetDelta.z;
+        const double a = deltaX * deltaX + deltaZ * deltaZ;
+        const double b = offset.x * deltaX + offset.z * deltaZ;
+        if (a <= 0.0 || b >= 0.0) continue;
+
+        // 区間の最近接点を基準に半径との交差を求め、端点間の短い接触も検出
+        const double closestTime = -b / a;
+        const double cross = offset.x * deltaZ - offset.z * deltaX;
+        const double contactRangeSq = (radiusSq - cross * cross / a) / a;
+        if (contactRangeSq <= 0.0) continue;
+        float first = std::max(0.0f, static_cast<float>(closestTime - std::sqrt(contactRangeSq)));
+        float last = std::min(1.0f, static_cast<float>(closestTime));
+        if (first > last) continue;
+
+        // 球中心が垂直側面の高さにある間だけを対象にし、上面とその縁への着地は既存処理へ委譲
+        const float sideTopFrom = Collision::Detail::GetSlopeSurfaceY(slope, closestFrom);
+        const float sideTopTo = Collision::Detail::GetSlopeSurfaceY(slope, closestTo);
+        const float moveY = to.y - from.y;
+        if (!ClipNonNegativeDistance(from.y - min.y, moveY, first, last) ||
+            !ClipNonNegativeDistance(sideTopFrom - from.y, sideTopTo - sideTopFrom - moveY, first, last)) {
+            continue;
+        }
+
+        const Vector3 contact = LerpVector3(closestFrom, closestTo, first);
+        const Vector3 center = LerpVector3(from, to, first);
+        if (CanIgnoreSlopeSideSeam(center, sphere.radius, slope, contact)) continue;
+
+        // 同じ側の外で重なって止まる通常移動は、壁に沿う移動量を保てる既存の押し出しへ委譲
+        Vector3 outward = offset + offsetDelta * first;
+        if (outward.LengthSq() == 0.0f) outward = -offsetDelta;
+        if (!Collision::Detail::IsInsideSlopeXZ(slope, end) &&
+            Math::Dot(end - contact, outward) > 0.0f && Collision::IsHit(sphere, slope)) {
+            return false;
+        }
+
+        hitTime = segmentStart + duration * first;
         return true;
     }
 
-    static constexpr int kSearchSteps = 24;
-    float lower = searchStart;
-    float upper = searchStart;
-    bool found = false;
-
-    // 時間区間を分割して最初に接触する区間を探索
-    for (int i = 1; i <= kSearchSteps; ++i) {
-        float t = searchStart + (searchEnd - searchStart) * (static_cast<float>(i) / static_cast<float>(kSearchSteps));
-        if (IsSphereSlopeHitAtTime(sphereInfo, slopeInfo, t)) {
-            lower = searchStart + (searchEnd - searchStart) * (static_cast<float>(i - 1) / static_cast<float>(kSearchSteps));
-            upper = t;
-            found = true;
-            break;
-        }
-    }
-
-    if (!found) {
-        return false;
-    }
-
-    static constexpr int kBinarySearchCount = 8;
-
-    // 発見した区間を二分探索して衝突直前まで時刻を精密化
-    for (int i = 0; i < kBinarySearchCount; ++i) {
-        float mid = (lower + upper) * 0.5f;
-        if (IsSphereSlopeHitAtTime(sphereInfo, slopeInfo, mid)) {
-            upper = mid;
-        } else {
-            lower = mid;
-        }
-    }
-
-    hitTime = upper;
-
-    // 歩行中の上面接触は接地処理へ委ねて側面衝突だけをCCD対象化
-    if (IsSphereOnSlopeTopAtTime(sphereInfo, slopeInfo, hitTime)) {
-        return false;
-    }
-
-    return true;
+    return false;
 }
 
 /// @brief SphereとSlopeの重なりを解消
@@ -715,6 +709,17 @@ void ColliderManager::RemoveCollider(const std::string& name) {
     } else {
         Logger::Output("コライダー削除失敗 : " + name + " が見つかりません", Logger::Level::Warning);
     }
+}
+
+void ColliderManager::ResetPreviousPosition(const std::string& name) {
+    const auto it = colliders_.find(name);
+    if (it == colliders_.end() || !it->second.pPosition) {
+        return;
+    }
+
+    // 再配置直後の通常移動から連続衝突判定を再開できるよう開始座標を確定
+    it->second.previousPosition = *(it->second.pPosition);
+    it->second.hasPreviousPosition = true;
 }
 
 void ColliderManager::RemoveColliderAll() {
@@ -1964,15 +1969,14 @@ bool ColliderManager::IsHitTags(CollisionTag tagA, CollisionTag tagB) {
     return false;
 }
 
-void ColliderManager::ProcessCollisionPair(ColliderInfo& a, ColliderInfo& b, const CollisionRule& rule) {
+void ColliderManager::ProcessCollisionPair(ColliderInfo& a, ColliderInfo& b, const CollisionRule& rule, bool isSweptHit) {
     if (!a.IsActive() || !b.IsActive() || !a.pShape || !b.pShape) {
         return;
     }
 
     bool isHit = CheckVariantCollision(*(a.pShape), *(b.pShape));
-    bool isSweptHit = false;
     float hitTime = 1.0f;
-    if (!isHit && rule.enableCCD) {
+    if (!isHit && !isSweptHit && rule.enableCCD) {
 
         // Frame終端で離れていても高速移動中の交差を取りこぼさないSweep判定
         isSweptHit = CheckSweptCollision(a, b, hitTime);
@@ -1995,6 +1999,32 @@ void ColliderManager::ProcessCollisionPair(ColliderInfo& a, ColliderInfo& b, con
     }
 }
 
+ColliderManager::ColliderInfo* ColliderManager::FindEarliestSlopeHit(const ColliderInfo& sphereInfo, float& hitTime) {
+    ColliderInfo* earliestSlope = nullptr;
+    hitTime = 1.0f;
+
+    // BVHの走査順で遠い側面に先に反応しないよう、全候補で進入時刻を比較
+    for (const std::string* candidateName : bvhQueryResults_) {
+        const auto it = colliders_.find(*candidateName);
+        if (it == colliders_.end()) continue;
+
+        ColliderInfo& slopeInfo = it->second;
+        if (!slopeInfo.IsActive() || slopeInfo.tag != CollisionTag::MapSlope || !slopeInfo.pShape ||
+            !std::holds_alternative<Slope>(*(slopeInfo.pShape))) {
+            continue;
+        }
+
+        float candidateTime;
+        if (CheckSweptSphereSlope(sphereInfo, slopeInfo, candidateTime) &&
+            (!earliestSlope || candidateTime < hitTime)) {
+            earliestSlope = &slopeInfo;
+            hitTime = candidateTime;
+        }
+    }
+
+    return earliestSlope;
+}
+
 void ColliderManager::ProcessStaticTerrainPair(std::vector<ColliderInfo*>& dynamicList, CollisionTag staticTag, const CollisionRule& rule) {
     for (ColliderInfo* dynamicInfo : dynamicList) {
         if (!dynamicInfo || !dynamicInfo->pShape) {
@@ -2006,8 +2036,42 @@ void ColliderManager::ProcessStaticTerrainPair(std::vector<ColliderInfo*>& dynam
             continue;
         }
 
-        // Dynamic ColliderのBoundsで静的地形BVHを絞り込みNarrow Phaseを削減
+        // 終点がSlopeの向こう側にある場合も、球の移動経路全体をBVHの検索範囲へ包含
+        const bool useSlopeSweep = staticTag == CollisionTag::MapSlope && rule.enableCCD &&
+            dynamicInfo->hasPreviousPosition && dynamicInfo->pPosition &&
+            std::holds_alternative<Sphere>(*(dynamicInfo->pShape));
+        if (useSlopeSweep) {
+            const Vector3 back = dynamicInfo->previousPosition - *(dynamicInfo->pPosition);
+            for (size_t axis = 0; axis < 3; ++axis) {
+                queryBounds.min[axis] += std::min(0.0f, back[axis]);
+                queryBounds.max[axis] += std::max(0.0f, back[axis]);
+            }
+        }
+
         QueryStaticTerrainBVH(queryBounds, staticTag, bvhQueryResults_);
+        ColliderInfo* sweptSlope = nullptr;
+        CollisionRule pairRule = rule;
+        if (useSlopeSweep) {
+            float hitTime;
+            sweptSlope = FindEarliestSlopeHit(*dynamicInfo, hitTime);
+            pairRule.enableCCD = false;
+            if (sweptSlope && rule.enableResolve) {
+
+                // 側面で水平移動だけを止め、壁際でもそのフレームのジャンプや落下を継続
+                const Vector3 end = *(dynamicInfo->pPosition);
+                const Vector3 move = end - dynamicInfo->previousPosition;
+                const float horizontalLength = std::hypot(move.x, move.z);
+                static constexpr float kSkinWidth = 0.001f;
+                if (horizontalLength > 0.0f) {
+                    const float safeTime = std::max(0.0f, hitTime - kSkinWidth / horizontalLength);
+                    Vector3 resolved = LerpVector3(dynamicInfo->previousPosition, end, safeTime);
+                    resolved.y = end.y;
+                    *(dynamicInfo->pPosition) = resolved;
+                    SyncColliderShapePosition(*dynamicInfo);
+                }
+            }
+        }
+
         for (const std::string* candidateName : bvhQueryResults_) {
             if (!candidateName || *candidateName == dynamicInfo->actorName) {
                 continue;
@@ -2023,7 +2087,7 @@ void ColliderManager::ProcessStaticTerrainPair(std::vector<ColliderInfo*>& dynam
                 continue;
             }
 
-            ProcessCollisionPair(*dynamicInfo, staticInfo, rule);
+            ProcessCollisionPair(*dynamicInfo, staticInfo, pairRule, &staticInfo == sweptSlope);
         }
     }
 }
