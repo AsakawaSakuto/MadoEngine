@@ -105,6 +105,7 @@ void WeaponUpgradeCardUI::Finalize() {
 	cardSprites_.fill({});
 	cardIconSprite_ = {};
 	weaponNameText_ = {};
+	weaponLevelText_ = {};
 	categoryText_ = {};
 	newWeaponDescriptionText_ = {};
 	selectionText_ = {};
@@ -136,6 +137,7 @@ void WeaponUpgradeCardUI::SetChoice(const Weapon::UpgradeChoice& choice) {
 	content.upgradedValue = FormatUpgradeValue(choice, choice.upgradedValue);
 	if (isOwnedWeaponUpgrade_) {
 		accentColor_ = ToVector4(choice.rarityDisplayColor);
+		content.weaponLevel = std::format("Lv.{}", choice.currentWeaponLevel);
 		content.category = choice.rarityDisplayName + "\n" + choice.choiceTypeDisplayName;
 	} else {
 		accentColor_ = kNewWeaponColor;
@@ -258,6 +260,7 @@ void WeaponUpgradeCardUI::RefreshBindings() {
 	cardSprites_.fill({});
 	cardIconSprite_ = {};
 	weaponNameText_ = {};
+	weaponLevelText_ = {};
 	categoryText_ = {};
 	newWeaponDescriptionText_ = {};
 	selectionText_ = {};
@@ -267,8 +270,8 @@ void WeaponUpgradeCardUI::RefreshBindings() {
 	auto& groups = MadoEngine::UIGroupManager::GetInstance();
 	const auto upgrade = groups.Find("Upgrade", SceneType::Game);
 	cardGroup_ = groups.FindChildGroup(upgrade, kCardGroupNames[cardIndex_]);
-	const std::array<std::pair<const char*, MadoEngine::TextHandle*>, 4> textTargets = {{
-		{ "WeaponName", &weaponNameText_ }, { "Category", &categoryText_ },
+	const std::array<std::pair<const char*, MadoEngine::TextHandle*>, 5> textTargets = {{
+		{ "WeaponName", &weaponNameText_ }, { "LvText", &weaponLevelText_ }, { "Category", &categoryText_ },
 		{ "NewWeaponDescription", &newWeaponDescriptionText_ }, { "Selection", &selectionText_ }
 	}};
 	for (const auto& element : groups.GetElements(cardGroup_)) {
@@ -315,9 +318,9 @@ void WeaponUpgradeCardUI::ApplyChoiceContent() {
 			(void)icon->SetTexture("None");
 		}
 	}
-	const std::array<std::pair<MadoEngine::TextHandle, const std::string*>, 3> textTargets = {{
-		{ weaponNameText_, &content_->weaponName }, { categoryText_, &content_->category },
-		{ newWeaponDescriptionText_, &content_->newWeaponDescription }
+	const std::array<std::pair<MadoEngine::TextHandle, const std::string*>, 4> textTargets = {{
+		{ weaponNameText_, &content_->weaponName }, { weaponLevelText_, &content_->weaponLevel },
+		{ categoryText_, &content_->category }, { newWeaponDescriptionText_, &content_->newWeaponDescription }
 	}};
 	for (const auto& [handle, value] : textTargets) {
 		if (MadoEngine::Text* text = ResolveText(handle)) {
@@ -381,6 +384,9 @@ void WeaponUpgradeCardUI::ApplyVisibility() {
 	}
 	if (MadoEngine::Text* description = ResolveText(newWeaponDescriptionText_)) {
 		description->SetRuntimeVisible(!isOwnedWeaponUpgrade_);
+	}
+	if (MadoEngine::Text* weaponLevel = ResolveText(weaponLevelText_)) {
+		weaponLevel->SetRuntimeVisible(isOwnedWeaponUpgrade_);
 	}
 	if (MadoEngine::Text* selection = ResolveText(selectionText_)) {
 		selection->SetRuntimeVisible(isSelected_);

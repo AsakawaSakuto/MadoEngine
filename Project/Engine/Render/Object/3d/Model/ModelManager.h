@@ -2,7 +2,7 @@
 
 #include "InstancedModel.h"
 #include "Model.h"
-#include "SharedSkinningAnimation.h"
+#include "Resource/SharedSkinningAnimation.h"
 #include "Render/Object/ObjectHandle.h"
 #include "Render/Object/RenderLayer.h"
 #include "Utility/EditorManagementMode.h"

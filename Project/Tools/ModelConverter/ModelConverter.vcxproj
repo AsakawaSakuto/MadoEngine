@@ -40,9 +40,9 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="ModelConverter.cpp" />
-    <ClCompile Include="..\..\Engine\Render\Object\3d\Model\ModelAssetCatalog.cpp" />
-    <ClCompile Include="..\..\Engine\Render\Object\3d\Model\ModelAssetImporter.cpp" />
-    <ClCompile Include="..\..\Engine\Render\Object\3d\Model\ModelCache.cpp" />
+    <ClCompile Include="..\..\Engine\Render\Object\3d\Model\Asset\ModelAssetCatalog.cpp" />
+    <ClCompile Include="..\..\Engine\Render\Object\3d\Model\Asset\ModelAssetImporter.cpp" />
+    <ClCompile Include="..\..\Engine\Render\Object\3d\Model\Asset\ModelCache.cpp" />
     <ClCompile Include="..\..\Engine\Render\Object\3d\Animation\AnimationSet.cpp" />
     <ClCompile Include="..\..\Engine\Math\Function\MatrixFunction.cpp" />
     <ClCompile Include="..\..\Engine\Math\Function\QuaternionFunction.cpp" />

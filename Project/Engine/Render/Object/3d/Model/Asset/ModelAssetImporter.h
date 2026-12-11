@@ -1,6 +1,6 @@
 #pragma once
-#include "ModelData.h"
-#include "../Animation/AnimationSet.h"
+#include "../Data/ModelData.h"
+#include "../../Animation/AnimationSet.h"
 #include <filesystem>
 #include <vector>
 

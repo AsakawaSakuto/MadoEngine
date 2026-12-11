@@ -1,7 +1,7 @@
 #pragma once
-#include "ModelData.h"
-#include "ModelType.h"
-#include "../Animation/AnimationSet.h"
+#include "../Data/ModelData.h"
+#include "../Data/ModelType.h"
+#include "../../Animation/AnimationSet.h"
 #include "Render/PSO/PSODesc.h"
 #include <cstdint>
 #include <d3d12.h>

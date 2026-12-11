@@ -2,7 +2,7 @@
 #include "Math/Vector3.h"
 #include "Math/Matrix4x4.h"
 #include "Math/Quaternion.h"
-#include "../Model/ModelData.h"
+#include "../Model/Data/ModelData.h"
 #include "AnimationStruct.h"
 #include <vector>
 #include <cassert> 

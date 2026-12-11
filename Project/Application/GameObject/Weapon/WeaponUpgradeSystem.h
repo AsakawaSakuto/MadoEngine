@@ -25,6 +25,7 @@ namespace Weapon {
 	struct UpgradeChoice {
 		UpgradeChoiceType choiceType = UpgradeChoiceType::NewWeapon;
 		Projectile::Type weaponType = Projectile::Type::None;
+		int currentWeaponLevel = 0;
 		std::optional<UpgradeStatType> statType;
 		std::optional<Rarity> rarity;
 		float currentValue = 0.0f;
@@ -100,9 +101,10 @@ namespace Weapon {
 		/// @return 候補生成に成功した場合はtrue
 		bool GenerateChoices(const Inventory& inventory);
 
-		/// @brief ウェイトに従って武器強化レアリティを抽選
+		/// @brief 武器レベル帯のウェイトに従って強化レアリティを抽選
+		/// @param weaponLevel 候補生成時点の武器レベル
 		/// @return 抽選した武器強化レアリティ
-		Rarity DrawRarity();
+		Rarity DrawRarity(int weaponLevel);
 
 		static constexpr int kInitialRerollCost = 10;
 		static constexpr int kRerollCostIncrement = 10;

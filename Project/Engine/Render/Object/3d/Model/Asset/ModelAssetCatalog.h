@@ -1,5 +1,5 @@
 #pragma once
-#include "ModelType.h"
+#include "../Data/ModelType.h"
 #include <filesystem>
 #include <vector>
 

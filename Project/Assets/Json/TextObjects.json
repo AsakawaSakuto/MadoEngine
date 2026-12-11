@@ -155,57 +155,6 @@
         },
         {
             "anchorPoint": [
-                0.0,
-                0.0
-            ],
-            "atlasRasterSize": 128.0,
-            "characterSpacing": 0.0,
-            "color": [
-                1.0,
-                1.0,
-                1.0,
-                1.0
-            ],
-            "fontFamily": "游ゴシック",
-            "fontFile": "Assets/Font/YuGothB.ttc",
-            "fontSize": 16.0,
-            "horizontalAlign": "Left",
-            "layer": "Default",
-            "lineSpacing": 1.0,
-            "name": "UIGroupText_abab298d-7dc0-4dd9-b734-a0a1aa1c1bef",
-            "opacity": 1.0,
-            "outlineColor": [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-            ],
-            "outlineWidth": 3.0,
-            "position": [
-                0.0,
-                21.0
-            ],
-            "renderMode": "Rasterized",
-            "rotation": 0.0,
-            "scale": [
-                1.0,
-                1.0
-            ],
-            "scene": "Game",
-            "screen": "BackBuffer",
-            "sdfEnabled": true,
-            "size": [
-                0.0,
-                0.0
-            ],
-            "text": "FPS : 60.1",
-            "type": "Text2D",
-            "verticalAlign": "Top",
-            "visible": true,
-            "wordWrap": true
-        },
-        {
-            "anchorPoint": [
                 0.5,
                 0.5
             ],
@@ -249,7 +198,58 @@
                 0.0,
                 0.0
             ],
-            "text": "04:27",
+            "text": "03:54",
+            "type": "Text2D",
+            "verticalAlign": "Top",
+            "visible": true,
+            "wordWrap": true
+        },
+        {
+            "anchorPoint": [
+                0.0,
+                0.0
+            ],
+            "atlasRasterSize": 128.0,
+            "characterSpacing": 0.0,
+            "color": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+            ],
+            "fontFamily": "游ゴシック",
+            "fontFile": "Assets/Font/YuGothB.ttc",
+            "fontSize": 16.0,
+            "horizontalAlign": "Left",
+            "layer": "Default",
+            "lineSpacing": 1.0,
+            "name": "UIGroupText_abab298d-7dc0-4dd9-b734-a0a1aa1c1bef",
+            "opacity": 1.0,
+            "outlineColor": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+            ],
+            "outlineWidth": 3.0,
+            "position": [
+                0.0,
+                21.0
+            ],
+            "renderMode": "Rasterized",
+            "rotation": 0.0,
+            "scale": [
+                1.0,
+                1.0
+            ],
+            "scene": "Game",
+            "screen": "BackBuffer",
+            "sdfEnabled": true,
+            "size": [
+                0.0,
+                0.0
+            ],
+            "text": "FPS : 59.9",
             "type": "Text2D",
             "verticalAlign": "Top",
             "visible": true,
@@ -300,7 +300,58 @@
                 0.0,
                 0.0
             ],
-            "text": "SEED : 72916121",
+            "text": "SEED : 3670630216",
+            "type": "Text2D",
+            "verticalAlign": "Top",
+            "visible": true,
+            "wordWrap": true
+        },
+        {
+            "anchorPoint": [
+                0.5,
+                0.5
+            ],
+            "atlasRasterSize": 128.0,
+            "characterSpacing": 0.0,
+            "color": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+            ],
+            "fontFamily": "x8y12pxDenkiChip",
+            "fontFile": "Assets/Font/dot.ttf",
+            "fontSize": 28.5,
+            "horizontalAlign": "Left",
+            "layer": "Default",
+            "lineSpacing": 1.0,
+            "name": "PlayerHealthText",
+            "opacity": 1.0,
+            "outlineColor": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+            ],
+            "outlineWidth": 3.0,
+            "position": [
+                170.0,
+                86.0
+            ],
+            "renderMode": "Rasterized",
+            "rotation": 0.0,
+            "scale": [
+                1.0,
+                1.0
+            ],
+            "scene": "Game",
+            "screen": "BackBuffer",
+            "sdfEnabled": true,
+            "size": [
+                0.0,
+                0.0
+            ],
+            "text": "HP : 100 / 100",
             "type": "Text2D",
             "verticalAlign": "Top",
             "visible": true,
@@ -370,13 +421,13 @@
                 1.0,
                 1.0
             ],
-            "fontFamily": "x8y12pxDenkiChip",
-            "fontFile": "Assets/Font/dot.ttf",
-            "fontSize": 28.5,
+            "fontFamily": "游ゴシック",
+            "fontFile": "Assets/Font/YuGothB.ttc",
+            "fontSize": 24.0,
             "horizontalAlign": "Left",
             "layer": "Default",
             "lineSpacing": 1.0,
-            "name": "PlayerHealthText",
+            "name": "InteractText",
             "opacity": 1.0,
             "outlineColor": [
                 0.0,
@@ -384,10 +435,10 @@
                 0.0,
                 1.0
             ],
-            "outlineWidth": 3.0,
+            "outlineWidth": 2.0,
             "position": [
-                170.0,
-                86.0
+                640.0,
+                360.0
             ],
             "renderMode": "Rasterized",
             "rotation": 0.0,
@@ -402,9 +453,60 @@
                 0.0,
                 0.0
             ],
-            "text": "HP : 93 / 100",
+            "text": "武器を強化する",
             "type": "Text2D",
             "verticalAlign": "Top",
+            "visible": false,
+            "wordWrap": true
+        },
+        {
+            "anchorPoint": [
+                0.5,
+                0.5
+            ],
+            "atlasRasterSize": 128.0,
+            "characterSpacing": 0.0,
+            "color": [
+                0.9200000166893005,
+                0.9399999976158142,
+                1.0,
+                1.0
+            ],
+            "fontFamily": "x8y12pxDenkiChip",
+            "fontFile": "Assets/Font/dot.ttf",
+            "fontSize": 24.0,
+            "horizontalAlign": "Center",
+            "layer": "UI",
+            "lineSpacing": 1.0,
+            "name": "UIGroupText_565c7e5b-9495-4191-aef3-9e3517f9d19d",
+            "opacity": 1.0,
+            "outlineColor": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+            ],
+            "outlineWidth": 1.0,
+            "position": [
+                0.0,
+                50.0
+            ],
+            "renderMode": "Rasterized",
+            "rotation": 0.0,
+            "scale": [
+                1.0,
+                1.0
+            ],
+            "scene": "Game",
+            "screen": "BackBuffer",
+            "sdfEnabled": true,
+            "size": [
+                35.0,
+                42.0
+            ],
+            "text": "→",
+            "type": "Text2D",
+            "verticalAlign": "Center",
             "visible": true,
             "wordWrap": true
         },
@@ -467,69 +569,18 @@
             "atlasRasterSize": 128.0,
             "characterSpacing": 0.0,
             "color": [
-                0.9200000166893005,
-                0.9399999976158142,
+                1.0,
+                1.0,
                 1.0,
                 1.0
             ],
             "fontFamily": "x8y12pxDenkiChip",
             "fontFile": "Assets/Font/dot.ttf",
-            "fontSize": 24.0,
-            "horizontalAlign": "Center",
-            "layer": "UI",
-            "lineSpacing": 1.0,
-            "name": "UIGroupText_565c7e5b-9495-4191-aef3-9e3517f9d19d",
-            "opacity": 1.0,
-            "outlineColor": [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-            ],
-            "outlineWidth": 1.0,
-            "position": [
-                0.0,
-                50.0
-            ],
-            "renderMode": "Rasterized",
-            "rotation": 0.0,
-            "scale": [
-                1.0,
-                1.0
-            ],
-            "scene": "Game",
-            "screen": "BackBuffer",
-            "sdfEnabled": true,
-            "size": [
-                35.0,
-                42.0
-            ],
-            "text": "→",
-            "type": "Text2D",
-            "verticalAlign": "Center",
-            "visible": true,
-            "wordWrap": true
-        },
-        {
-            "anchorPoint": [
-                0.5,
-                0.5
-            ],
-            "atlasRasterSize": 128.0,
-            "characterSpacing": 0.0,
-            "color": [
-                1.0,
-                1.0,
-                1.0,
-                1.0
-            ],
-            "fontFamily": "游ゴシック",
-            "fontFile": "Assets/Font/YuGothB.ttc",
-            "fontSize": 24.0,
+            "fontSize": 32.0,
             "horizontalAlign": "Left",
-            "layer": "Default",
+            "layer": "PauseUI",
             "lineSpacing": 1.0,
-            "name": "InteractText",
+            "name": "UIGroupText_3cfbbdd1-4239-4163-956f-b385b4204212",
             "opacity": 1.0,
             "outlineColor": [
                 0.0,
@@ -537,10 +588,10 @@
                 0.0,
                 1.0
             ],
-            "outlineWidth": 2.0,
+            "outlineWidth": 4.0,
             "position": [
-                640.0,
-                360.0
+                0.0,
+                -1.0
             ],
             "renderMode": "Rasterized",
             "rotation": 0.0,
@@ -555,10 +606,10 @@
                 0.0,
                 0.0
             ],
-            "text": "10で開ける",
+            "text": "タイトル",
             "type": "Text2D",
             "verticalAlign": "Top",
-            "visible": false,
+            "visible": true,
             "wordWrap": true
         },
         {
@@ -625,13 +676,13 @@
                 1.0,
                 1.0
             ],
-            "fontFamily": "游ゴシック",
-            "fontFile": "Assets/Font/YuGothB.ttc",
-            "fontSize": 32.0,
+            "fontFamily": "ドットゴシック16",
+            "fontFile": "Assets/Font/DotGothic16-Regular.ttf",
+            "fontSize": 36.0,
             "horizontalAlign": "Left",
-            "layer": "PauseUI",
+            "layer": "Default",
             "lineSpacing": 1.0,
-            "name": "UIGroupText_3cfbbdd1-4239-4163-956f-b385b4204212",
+            "name": "TheGoalText",
             "opacity": 1.0,
             "outlineColor": [
                 0.0,
@@ -639,10 +690,10 @@
                 0.0,
                 1.0
             ],
-            "outlineWidth": 4.0,
+            "outlineWidth": 3.0,
             "position": [
-                0.0,
-                -3.0
+                232.0,
+                235.0
             ],
             "renderMode": "Rasterized",
             "rotation": 0.0,
@@ -657,9 +708,60 @@
                 0.0,
                 0.0
             ],
-            "text": "タイトル",
+            "text": "目標:敵を沢山撃破しよう",
             "type": "Text2D",
             "verticalAlign": "Top",
+            "visible": false,
+            "wordWrap": true
+        },
+        {
+            "anchorPoint": [
+                0.5,
+                0.5
+            ],
+            "atlasRasterSize": 128.0,
+            "characterSpacing": 0.0,
+            "color": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+            ],
+            "fontFamily": "PixelMplus10",
+            "fontFile": "Assets/Font/PixelMplus10-Bold.ttf",
+            "fontSize": 20.0,
+            "horizontalAlign": "Center",
+            "layer": "UI",
+            "lineSpacing": 1.0,
+            "name": "UIGroupText_3aa63a87-a011-49ef-bcbe-01206f69441b",
+            "opacity": 1.0,
+            "outlineColor": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+            ],
+            "outlineWidth": 1.0,
+            "position": [
+                38.0,
+                -155.0
+            ],
+            "renderMode": "Rasterized",
+            "rotation": 0.0,
+            "scale": [
+                1.0,
+                1.0
+            ],
+            "scene": "Game",
+            "screen": "BackBuffer",
+            "sdfEnabled": true,
+            "size": [
+                125.0,
+                60.0
+            ],
+            "text": "雷",
+            "type": "Text2D",
+            "verticalAlign": "Center",
             "visible": true,
             "wordWrap": true
         },
@@ -722,111 +824,9 @@
             "atlasRasterSize": 128.0,
             "characterSpacing": 0.0,
             "color": [
-                1.0,
-                1.0,
-                1.0,
-                1.0
-            ],
-            "fontFamily": "PixelMplus10",
-            "fontFile": "Assets/Font/PixelMplus10-Bold.ttf",
-            "fontSize": 20.0,
-            "horizontalAlign": "Center",
-            "layer": "UI",
-            "lineSpacing": 1.0,
-            "name": "UIGroupText_3aa63a87-a011-49ef-bcbe-01206f69441b",
-            "opacity": 1.0,
-            "outlineColor": [
                 0.0,
-                0.0,
-                0.0,
-                1.0
-            ],
-            "outlineWidth": 1.0,
-            "position": [
-                38.0,
-                -155.0
-            ],
-            "renderMode": "Rasterized",
-            "rotation": 0.0,
-            "scale": [
+                0.3984949588775635,
                 1.0,
-                1.0
-            ],
-            "scene": "Game",
-            "screen": "BackBuffer",
-            "sdfEnabled": true,
-            "size": [
-                125.0,
-                60.0
-            ],
-            "text": "剣",
-            "type": "Text2D",
-            "verticalAlign": "Center",
-            "visible": true,
-            "wordWrap": true
-        },
-        {
-            "anchorPoint": [
-                0.5,
-                0.5
-            ],
-            "atlasRasterSize": 128.0,
-            "characterSpacing": 0.0,
-            "color": [
-                1.0,
-                1.0,
-                1.0,
-                1.0
-            ],
-            "fontFamily": "ドットゴシック16",
-            "fontFile": "Assets/Font/DotGothic16-Regular.ttf",
-            "fontSize": 36.0,
-            "horizontalAlign": "Left",
-            "layer": "Default",
-            "lineSpacing": 1.0,
-            "name": "TheGoalText",
-            "opacity": 1.0,
-            "outlineColor": [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-            ],
-            "outlineWidth": 3.0,
-            "position": [
-                232.0,
-                235.0
-            ],
-            "renderMode": "Rasterized",
-            "rotation": 0.0,
-            "scale": [
-                1.0,
-                1.0
-            ],
-            "scene": "Game",
-            "screen": "BackBuffer",
-            "sdfEnabled": true,
-            "size": [
-                0.0,
-                0.0
-            ],
-            "text": "目標:敵を沢山撃破しよう",
-            "type": "Text2D",
-            "verticalAlign": "Top",
-            "visible": false,
-            "wordWrap": true
-        },
-        {
-            "anchorPoint": [
-                0.5,
-                0.5
-            ],
-            "atlasRasterSize": 128.0,
-            "characterSpacing": 0.0,
-            "color": [
-                1.0,
-                0.14511960744857788,
-                0.0,
                 1.0
             ],
             "fontFamily": "x8y12pxDenkiChip",
@@ -876,8 +876,8 @@
             "characterSpacing": 0.0,
             "color": [
                 1.0,
-                1.0,
-                1.0,
+                0.0,
+                0.0,
                 1.0
             ],
             "fontFamily": "x8y12pxDenkiChip",
@@ -912,7 +912,7 @@
                 0.0,
                 0.0
             ],
-            "text": "10",
+            "text": "70",
             "type": "Text2D",
             "verticalAlign": "Center",
             "visible": true,
@@ -1022,6 +1022,57 @@
         },
         {
             "anchorPoint": [
+                0.5,
+                0.5
+            ],
+            "atlasRasterSize": 128.0,
+            "characterSpacing": 0.0,
+            "color": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+            ],
+            "fontFamily": "x8y12pxDenkiChip",
+            "fontFile": "Assets/Font/dot.ttf",
+            "fontSize": 18.0,
+            "horizontalAlign": "Left",
+            "layer": "UI",
+            "lineSpacing": 1.0,
+            "name": "UIGroupText_d3d30f7a-de2f-49d4-b258-7f0809f4c6ef",
+            "opacity": 1.0,
+            "outlineColor": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+            ],
+            "outlineWidth": 2.0,
+            "position": [
+                -69.0,
+                -106.0
+            ],
+            "renderMode": "Rasterized",
+            "rotation": 0.0,
+            "scale": [
+                1.0,
+                1.0
+            ],
+            "scene": "Game",
+            "screen": "BackBuffer",
+            "sdfEnabled": true,
+            "size": [
+                0.0,
+                0.0
+            ],
+            "text": "",
+            "type": "Text2D",
+            "verticalAlign": "Top",
+            "visible": true,
+            "wordWrap": true
+        },
+        {
+            "anchorPoint": [
                 0.0,
                 0.0
             ],
@@ -1065,7 +1116,58 @@
                 0.0,
                 0.0
             ],
-            "text": "112",
+            "text": "39",
+            "type": "Text2D",
+            "verticalAlign": "Top",
+            "visible": true,
+            "wordWrap": true
+        },
+        {
+            "anchorPoint": [
+                0.5,
+                0.5
+            ],
+            "atlasRasterSize": 128.0,
+            "characterSpacing": 0.0,
+            "color": [
+                0.10588235408067703,
+                1.0,
+                0.2666666805744171,
+                1.0
+            ],
+            "fontFamily": "ドットゴシック16",
+            "fontFile": "Assets/Font/DotGothic16-Regular.ttf",
+            "fontSize": 40.0,
+            "horizontalAlign": "Left",
+            "layer": "Default",
+            "lineSpacing": 1.0,
+            "name": "DropObjectGetText",
+            "opacity": 1.0,
+            "outlineColor": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+            ],
+            "outlineWidth": 2.0,
+            "position": [
+                640.0,
+                384.0
+            ],
+            "renderMode": "Rasterized",
+            "rotation": 0.0,
+            "scale": [
+                1.0,
+                1.0
+            ],
+            "scene": "Game",
+            "screen": "BackBuffer",
+            "sdfEnabled": true,
+            "size": [
+                0.0,
+                0.0
+            ],
+            "text": "無敵",
             "type": "Text2D",
             "verticalAlign": "Top",
             "visible": true,
@@ -1130,57 +1232,6 @@
             "atlasRasterSize": 128.0,
             "characterSpacing": 0.0,
             "color": [
-                0.10588235408067703,
-                1.0,
-                0.2666666805744171,
-                1.0
-            ],
-            "fontFamily": "ドットゴシック16",
-            "fontFile": "Assets/Font/DotGothic16-Regular.ttf",
-            "fontSize": 40.0,
-            "horizontalAlign": "Left",
-            "layer": "Default",
-            "lineSpacing": 1.0,
-            "name": "DropObjectGetText",
-            "opacity": 1.0,
-            "outlineColor": [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-            ],
-            "outlineWidth": 2.0,
-            "position": [
-                640.0,
-                384.0
-            ],
-            "renderMode": "Rasterized",
-            "rotation": 0.0,
-            "scale": [
-                1.0,
-                1.0
-            ],
-            "scene": "Game",
-            "screen": "BackBuffer",
-            "sdfEnabled": true,
-            "size": [
-                0.0,
-                0.0
-            ],
-            "text": "無敵",
-            "type": "Text2D",
-            "verticalAlign": "Top",
-            "visible": true,
-            "wordWrap": true
-        },
-        {
-            "anchorPoint": [
-                0.5,
-                0.5
-            ],
-            "atlasRasterSize": 128.0,
-            "characterSpacing": 0.0,
-            "color": [
                 1.0,
                 0.0,
                 0.0,
@@ -1222,6 +1273,57 @@
             "type": "Text2D",
             "verticalAlign": "Top",
             "visible": false,
+            "wordWrap": true
+        },
+        {
+            "anchorPoint": [
+                0.5,
+                0.5
+            ],
+            "atlasRasterSize": 128.0,
+            "characterSpacing": 0.0,
+            "color": [
+                1.0,
+                0.0,
+                0.0,
+                1.0
+            ],
+            "fontFamily": "ドットゴシック16",
+            "fontFile": "Assets/Font/DotGothic16-Regular.ttf",
+            "fontSize": 60.0,
+            "horizontalAlign": "Left",
+            "layer": "Default",
+            "lineSpacing": 1.0,
+            "name": "MassiveEnemySpawnText",
+            "opacity": 1.0,
+            "outlineColor": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+            ],
+            "outlineWidth": 4.0,
+            "position": [
+                640.0,
+                -100.0
+            ],
+            "renderMode": "Rasterized",
+            "rotation": 0.0,
+            "scale": [
+                1.0,
+                1.0
+            ],
+            "scene": "Game",
+            "screen": "BackBuffer",
+            "sdfEnabled": true,
+            "size": [
+                0.0,
+                0.0
+            ],
+            "text": "敵が大量発生",
+            "type": "Text2D",
+            "verticalAlign": "Top",
+            "visible": true,
             "wordWrap": true
         },
         {
@@ -1283,18 +1385,18 @@
             "atlasRasterSize": 128.0,
             "characterSpacing": 0.0,
             "color": [
-                1.0,
-                0.0,
-                0.0,
-                0.0
+                0.30000001192092896,
+                0.949999988079071,
+                0.4000000059604645,
+                1.0
             ],
-            "fontFamily": "ドットゴシック16",
-            "fontFile": "Assets/Font/DotGothic16-Regular.ttf",
-            "fontSize": 60.0,
-            "horizontalAlign": "Left",
-            "layer": "Default",
+            "fontFamily": "x8y12pxDenkiChip",
+            "fontFile": "Assets/Font/dot.ttf",
+            "fontSize": 24.0,
+            "horizontalAlign": "Center",
+            "layer": "UI",
             "lineSpacing": 1.0,
-            "name": "MassiveEnemySpawnText",
+            "name": "UIGroupText_b2244c9e-832c-46dd-ae59-57c03363ba6d",
             "opacity": 1.0,
             "outlineColor": [
                 0.0,
@@ -1302,10 +1404,10 @@
                 0.0,
                 1.0
             ],
-            "outlineWidth": 4.0,
+            "outlineWidth": 1.0,
             "position": [
-                640.0,
-                170.0
+                48.0,
+                50.0
             ],
             "renderMode": "Rasterized",
             "rotation": 0.0,
@@ -1317,13 +1419,13 @@
             "screen": "BackBuffer",
             "sdfEnabled": true,
             "size": [
-                0.0,
-                0.0
+                85.0,
+                42.0
             ],
-            "text": "敵が大量発生",
+            "text": "2.5秒",
             "type": "Text2D",
-            "verticalAlign": "Top",
-            "visible": false,
+            "verticalAlign": "Center",
+            "visible": true,
             "wordWrap": true
         },
         {
@@ -1371,58 +1473,7 @@
                 210.0,
                 128.0
             ],
-            "text": "着弾時に範囲攻撃\n稀に火傷を付与",
-            "type": "Text2D",
-            "verticalAlign": "Center",
-            "visible": true,
-            "wordWrap": true
-        },
-        {
-            "anchorPoint": [
-                0.5,
-                0.5
-            ],
-            "atlasRasterSize": 128.0,
-            "characterSpacing": 0.0,
-            "color": [
-                0.30000001192092896,
-                0.949999988079071,
-                0.4000000059604645,
-                1.0
-            ],
-            "fontFamily": "x8y12pxDenkiChip",
-            "fontFile": "Assets/Font/dot.ttf",
-            "fontSize": 24.0,
-            "horizontalAlign": "Center",
-            "layer": "UI",
-            "lineSpacing": 1.0,
-            "name": "UIGroupText_b2244c9e-832c-46dd-ae59-57c03363ba6d",
-            "opacity": 1.0,
-            "outlineColor": [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-            ],
-            "outlineWidth": 1.0,
-            "position": [
-                48.0,
-                50.0
-            ],
-            "renderMode": "Rasterized",
-            "rotation": 0.0,
-            "scale": [
-                1.0,
-                1.0
-            ],
-            "scene": "Game",
-            "screen": "BackBuffer",
-            "sdfEnabled": true,
-            "size": [
-                85.0,
-                42.0
-            ],
-            "text": "15.0",
+            "text": "前方へ結晶を投げ\n自分のもとへ戻ってくる",
             "type": "Text2D",
             "verticalAlign": "Center",
             "visible": true,
@@ -1524,7 +1575,58 @@
                 0.0,
                 0.0
             ],
-            "text": "13",
+            "text": "103",
+            "type": "Text2D",
+            "verticalAlign": "Top",
+            "visible": true,
+            "wordWrap": true
+        },
+        {
+            "anchorPoint": [
+                0.0,
+                0.0
+            ],
+            "atlasRasterSize": 128.0,
+            "characterSpacing": 0.0,
+            "color": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+            ],
+            "fontFamily": "游ゴシック",
+            "fontFile": "Assets/Font/YuGothB.ttc",
+            "fontSize": 16.0,
+            "horizontalAlign": "Left",
+            "layer": "Default",
+            "lineSpacing": 1.0,
+            "name": "UIGroupText_5d72df14-d3f3-4de6-9df2-b3bb8dbc2a12",
+            "opacity": 1.0,
+            "outlineColor": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+            ],
+            "outlineWidth": 3.0,
+            "position": [
+                0.0,
+                0.0
+            ],
+            "renderMode": "Rasterized",
+            "rotation": 0.0,
+            "scale": [
+                1.0,
+                1.0
+            ],
+            "scene": "Game",
+            "screen": "BackBuffer",
+            "sdfEnabled": true,
+            "size": [
+                0.0,
+                0.0
+            ],
+            "text": "Enemy : 15",
             "type": "Text2D",
             "verticalAlign": "Top",
             "visible": true,
@@ -1583,8 +1685,8 @@
         },
         {
             "anchorPoint": [
-                0.0,
-                0.0
+                0.5,
+                0.5
             ],
             "atlasRasterSize": 128.0,
             "characterSpacing": 0.0,
@@ -1594,13 +1696,13 @@
                 1.0,
                 1.0
             ],
-            "fontFamily": "游ゴシック",
-            "fontFile": "Assets/Font/YuGothB.ttc",
-            "fontSize": 16.0,
-            "horizontalAlign": "Left",
-            "layer": "Default",
+            "fontFamily": "x8y12pxDenkiChip",
+            "fontFile": "Assets/Font/dot.ttf",
+            "fontSize": 110.0,
+            "horizontalAlign": "Center",
+            "layer": "PauseUI",
             "lineSpacing": 1.0,
-            "name": "UIGroupText_5d72df14-d3f3-4de6-9df2-b3bb8dbc2a12",
+            "name": "UIGroupText_5c9b7674-cbaa-4b4c-904c-e9ebaaf96d45",
             "opacity": 1.0,
             "outlineColor": [
                 0.0,
@@ -1608,10 +1710,10 @@
                 0.0,
                 1.0
             ],
-            "outlineWidth": 3.0,
+            "outlineWidth": 8.0,
             "position": [
-                0.0,
-                0.0
+                640.0,
+                178.0
             ],
             "renderMode": "Rasterized",
             "rotation": 0.0,
@@ -1626,7 +1728,58 @@
                 0.0,
                 0.0
             ],
-            "text": "Enemy : 30",
+            "text": "イチジテイシ",
+            "type": "Text2D",
+            "verticalAlign": "Center",
+            "visible": true,
+            "wordWrap": true
+        },
+        {
+            "anchorPoint": [
+                0.5,
+                0.5
+            ],
+            "atlasRasterSize": 128.0,
+            "characterSpacing": 0.0,
+            "color": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+            ],
+            "fontFamily": "x8y12pxDenkiChip",
+            "fontFile": "Assets/Font/dot.ttf",
+            "fontSize": 18.0,
+            "horizontalAlign": "Left",
+            "layer": "UI",
+            "lineSpacing": 1.0,
+            "name": "UIGroupText_7ba90002-e423-4230-9090-eebf82b544a0",
+            "opacity": 1.0,
+            "outlineColor": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+            ],
+            "outlineWidth": 2.0,
+            "position": [
+                -69.0,
+                -106.0
+            ],
+            "renderMode": "Rasterized",
+            "rotation": 0.0,
+            "scale": [
+                1.0,
+                1.0
+            ],
+            "scene": "Game",
+            "screen": "BackBuffer",
+            "sdfEnabled": true,
+            "size": [
+                0.0,
+                0.0
+            ],
+            "text": "Lv.1",
             "type": "Text2D",
             "verticalAlign": "Top",
             "visible": true,
@@ -1645,13 +1798,13 @@
                 1.0,
                 1.0
             ],
-            "fontFamily": "游ゴシック",
-            "fontFile": "Assets/Font/YuGothB.ttc",
-            "fontSize": 120.0,
-            "horizontalAlign": "Center",
+            "fontFamily": "x8y12pxDenkiChip",
+            "fontFile": "Assets/Font/dot.ttf",
+            "fontSize": 26.0,
+            "horizontalAlign": "Left",
             "layer": "PauseUI",
             "lineSpacing": 1.0,
-            "name": "UIGroupText_5c9b7674-cbaa-4b4c-904c-e9ebaaf96d45",
+            "name": "UIGroupText_06b0fd43-f1d5-43a2-acc9-3daec354e6ca",
             "opacity": 1.0,
             "outlineColor": [
                 0.0,
@@ -1659,10 +1812,10 @@
                 0.0,
                 1.0
             ],
-            "outlineWidth": 8.0,
+            "outlineWidth": 4.0,
             "position": [
-                640.0,
-                128.0
+                2.0,
+                -1.0
             ],
             "renderMode": "Rasterized",
             "rotation": 0.0,
@@ -1677,7 +1830,58 @@
                 0.0,
                 0.0
             ],
-            "text": "一時停止",
+            "text": "リスタート",
+            "type": "Text2D",
+            "verticalAlign": "Top",
+            "visible": true,
+            "wordWrap": true
+        },
+        {
+            "anchorPoint": [
+                0.5,
+                0.5
+            ],
+            "atlasRasterSize": 128.0,
+            "characterSpacing": 0.0,
+            "color": [
+                0.9200000166893005,
+                0.9399999976158142,
+                1.0,
+                1.0
+            ],
+            "fontFamily": "x8y12pxDenkiChip",
+            "fontFile": "Assets/Font/dot.ttf",
+            "fontSize": 24.0,
+            "horizontalAlign": "Center",
+            "layer": "UI",
+            "lineSpacing": 1.0,
+            "name": "UIGroupText_90104d56-4a53-4fdf-ab11-4a61d26dd784",
+            "opacity": 1.0,
+            "outlineColor": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+            ],
+            "outlineWidth": 1.0,
+            "position": [
+                -48.0,
+                50.0
+            ],
+            "renderMode": "Rasterized",
+            "rotation": 0.0,
+            "scale": [
+                1.0,
+                1.0
+            ],
+            "scene": "Game",
+            "screen": "BackBuffer",
+            "sdfEnabled": true,
+            "size": [
+                85.0,
+                42.0
+            ],
+            "text": "1.5秒",
             "type": "Text2D",
             "verticalAlign": "Center",
             "visible": true,
@@ -1728,7 +1932,7 @@
                 85.0,
                 42.0
             ],
-            "text": "0.0",
+            "text": "1.200秒",
             "type": "Text2D",
             "verticalAlign": "Center",
             "visible": true,
@@ -1742,115 +1946,13 @@
             "atlasRasterSize": 128.0,
             "characterSpacing": 0.0,
             "color": [
-                0.9200000166893005,
-                0.9399999976158142,
+                1.0,
+                1.0,
                 1.0,
                 1.0
             ],
             "fontFamily": "x8y12pxDenkiChip",
             "fontFile": "Assets/Font/dot.ttf",
-            "fontSize": 24.0,
-            "horizontalAlign": "Center",
-            "layer": "UI",
-            "lineSpacing": 1.0,
-            "name": "UIGroupText_90104d56-4a53-4fdf-ab11-4a61d26dd784",
-            "opacity": 1.0,
-            "outlineColor": [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-            ],
-            "outlineWidth": 1.0,
-            "position": [
-                -48.0,
-                50.0
-            ],
-            "renderMode": "Rasterized",
-            "rotation": 0.0,
-            "scale": [
-                1.0,
-                1.0
-            ],
-            "scene": "Game",
-            "screen": "BackBuffer",
-            "sdfEnabled": true,
-            "size": [
-                85.0,
-                42.0
-            ],
-            "text": "5.0",
-            "type": "Text2D",
-            "verticalAlign": "Center",
-            "visible": true,
-            "wordWrap": true
-        },
-        {
-            "anchorPoint": [
-                0.5,
-                0.5
-            ],
-            "atlasRasterSize": 128.0,
-            "characterSpacing": 0.0,
-            "color": [
-                1.0,
-                1.0,
-                1.0,
-                1.0
-            ],
-            "fontFamily": "游ゴシック",
-            "fontFile": "Assets/Font/YuGothB.ttc",
-            "fontSize": 26.0,
-            "horizontalAlign": "Left",
-            "layer": "PauseUI",
-            "lineSpacing": 1.0,
-            "name": "UIGroupText_06b0fd43-f1d5-43a2-acc9-3daec354e6ca",
-            "opacity": 1.0,
-            "outlineColor": [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-            ],
-            "outlineWidth": 4.0,
-            "position": [
-                2.0,
-                -2.0
-            ],
-            "renderMode": "Rasterized",
-            "rotation": 0.0,
-            "scale": [
-                1.0,
-                1.0
-            ],
-            "scene": "Game",
-            "screen": "BackBuffer",
-            "sdfEnabled": true,
-            "size": [
-                0.0,
-                0.0
-            ],
-            "text": "再スタート",
-            "type": "Text2D",
-            "verticalAlign": "Top",
-            "visible": true,
-            "wordWrap": true
-        },
-        {
-            "anchorPoint": [
-                0.5,
-                0.5
-            ],
-            "atlasRasterSize": 128.0,
-            "characterSpacing": 0.0,
-            "color": [
-                1.0,
-                1.0,
-                1.0,
-                1.0
-            ],
-            "fontFamily": "游ゴシック",
-            "fontFile": "Assets/Font/YuGothB.ttc",
             "fontSize": 32.0,
             "horizontalAlign": "Left",
             "layer": "PauseUI",
@@ -1866,7 +1968,7 @@
             "outlineWidth": 4.0,
             "position": [
                 0.0,
-                -4.0
+                -1.0
             ],
             "renderMode": "Rasterized",
             "rotation": 0.0,
@@ -1881,7 +1983,7 @@
                 0.0,
                 0.0
             ],
-            "text": "続ける",
+            "text": "ツヅケル",
             "type": "Text2D",
             "verticalAlign": "Top",
             "visible": true,
@@ -1997,57 +2099,6 @@
             "atlasRasterSize": 128.0,
             "characterSpacing": 0.0,
             "color": [
-                0.9200000166893005,
-                0.9399999976158142,
-                1.0,
-                1.0
-            ],
-            "fontFamily": "PixelMplus12",
-            "fontFile": "Assets/Font/PixelMplus12-Regular.ttf",
-            "fontSize": 24.0,
-            "horizontalAlign": "Center",
-            "layer": "UI",
-            "lineSpacing": 1.0,
-            "name": "UIGroupText_2fc1eebd-a73b-4d5f-959b-08cb1a5630d8",
-            "opacity": 1.0,
-            "outlineColor": [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-            ],
-            "outlineWidth": 1.0,
-            "position": [
-                0.0,
-                1.0
-            ],
-            "renderMode": "Rasterized",
-            "rotation": 0.0,
-            "scale": [
-                1.0,
-                1.0
-            ],
-            "scene": "Game",
-            "screen": "BackBuffer",
-            "sdfEnabled": true,
-            "size": [
-                210.0,
-                60.0
-            ],
-            "text": "",
-            "type": "Text2D",
-            "verticalAlign": "Center",
-            "visible": true,
-            "wordWrap": true
-        },
-        {
-            "anchorPoint": [
-                0.5,
-                0.5
-            ],
-            "atlasRasterSize": 128.0,
-            "characterSpacing": 0.0,
-            "color": [
                 0.20000000298023224,
                 0.8500000238418579,
                 0.30000001192092896,
@@ -2086,6 +2137,57 @@
                 48.0
             ],
             "text": "アンコモン",
+            "type": "Text2D",
+            "verticalAlign": "Center",
+            "visible": true,
+            "wordWrap": true
+        },
+        {
+            "anchorPoint": [
+                0.5,
+                0.5
+            ],
+            "atlasRasterSize": 128.0,
+            "characterSpacing": 0.0,
+            "color": [
+                0.9200000166893005,
+                0.9399999976158142,
+                1.0,
+                1.0
+            ],
+            "fontFamily": "PixelMplus12",
+            "fontFile": "Assets/Font/PixelMplus12-Regular.ttf",
+            "fontSize": 24.0,
+            "horizontalAlign": "Center",
+            "layer": "UI",
+            "lineSpacing": 1.0,
+            "name": "UIGroupText_2fc1eebd-a73b-4d5f-959b-08cb1a5630d8",
+            "opacity": 1.0,
+            "outlineColor": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+            ],
+            "outlineWidth": 1.0,
+            "position": [
+                0.0,
+                1.0
+            ],
+            "renderMode": "Rasterized",
+            "rotation": 0.0,
+            "scale": [
+                1.0,
+                1.0
+            ],
+            "scene": "Game",
+            "screen": "BackBuffer",
+            "sdfEnabled": true,
+            "size": [
+                210.0,
+                60.0
+            ],
+            "text": "",
             "type": "Text2D",
             "verticalAlign": "Center",
             "visible": true,
@@ -2187,7 +2289,7 @@
                 125.0,
                 60.0
             ],
-            "text": "魔眼",
+            "text": "火球",
             "type": "Text2D",
             "verticalAlign": "Center",
             "visible": true,
@@ -2202,8 +2304,8 @@
             "characterSpacing": 0.0,
             "color": [
                 0.20000000298023224,
-                0.550000011920929,
-                1.0,
+                0.8500000238418579,
+                0.30000001192092896,
                 1.0
             ],
             "fontFamily": "PixelMplus12",
@@ -2238,7 +2340,7 @@
                 125.0,
                 70.0
             ],
-            "text": "レア\n所持武器を強化",
+            "text": "アンコモン\n所持武器を強化",
             "type": "Text2D",
             "verticalAlign": "Center",
             "visible": true,
@@ -2289,7 +2391,7 @@
                 210.0,
                 60.0
             ],
-            "text": "クリティカル率",
+            "text": "火傷の持続時間",
             "type": "Text2D",
             "verticalAlign": "Center",
             "visible": true,
@@ -2340,7 +2442,7 @@
                 210.0,
                 128.0
             ],
-            "text": "足元にエリアを展開\n触れた敵にダメージ",
+            "text": "着弾時に範囲攻撃\n稀に火傷を付与",
             "type": "Text2D",
             "verticalAlign": "Center",
             "visible": true,
@@ -2405,8 +2507,8 @@
             "atlasRasterSize": 128.0,
             "characterSpacing": 0.0,
             "color": [
-                0.949999988079071,
-                0.9700000286102295,
+                0.699999988079071,
+                0.30000001192092896,
                 1.0,
                 1.0
             ],
@@ -2442,7 +2544,7 @@
                 125.0,
                 70.0
             ],
-            "text": "NEW\n新規武器",
+            "text": "エピック\n所持武器を強化",
             "type": "Text2D",
             "verticalAlign": "Center",
             "visible": true,
@@ -2493,58 +2595,7 @@
                 210.0,
                 60.0
             ],
-            "text": "",
-            "type": "Text2D",
-            "verticalAlign": "Center",
-            "visible": true,
-            "wordWrap": true
-        },
-        {
-            "anchorPoint": [
-                0.5,
-                0.5
-            ],
-            "atlasRasterSize": 128.0,
-            "characterSpacing": 0.0,
-            "color": [
-                1.0,
-                1.0,
-                1.0,
-                1.0
-            ],
-            "fontFamily": "PixelMplus10",
-            "fontFile": "Assets/Font/PixelMplus10-Bold.ttf",
-            "fontSize": 20.0,
-            "horizontalAlign": "Center",
-            "layer": "UI",
-            "lineSpacing": 1.0,
-            "name": "UIGroupText_eefb6b93-5ae1-42d3-a047-9aa8d80795c1",
-            "opacity": 1.0,
-            "outlineColor": [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-            ],
-            "outlineWidth": 1.0,
-            "position": [
-                38.0,
-                -155.0
-            ],
-            "renderMode": "Rasterized",
-            "rotation": 0.0,
-            "scale": [
-                1.0,
-                1.0
-            ],
-            "scene": "Game",
-            "screen": "BackBuffer",
-            "sdfEnabled": true,
-            "size": [
-                125.0,
-                60.0
-            ],
-            "text": "火球",
+            "text": "射撃クールダウン\n20.0%短縮",
             "type": "Text2D",
             "verticalAlign": "Center",
             "visible": true,
@@ -2595,7 +2646,58 @@
                 210.0,
                 128.0
             ],
-            "text": "自分を中心に回転\n周囲の敵を薙ぎ払う",
+            "text": "敵の頭上に雷を生成\n跳弾して敵を攻撃する",
+            "type": "Text2D",
+            "verticalAlign": "Center",
+            "visible": true,
+            "wordWrap": true
+        },
+        {
+            "anchorPoint": [
+                0.5,
+                0.5
+            ],
+            "atlasRasterSize": 128.0,
+            "characterSpacing": 0.0,
+            "color": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+            ],
+            "fontFamily": "PixelMplus10",
+            "fontFile": "Assets/Font/PixelMplus10-Bold.ttf",
+            "fontSize": 20.0,
+            "horizontalAlign": "Center",
+            "layer": "UI",
+            "lineSpacing": 1.0,
+            "name": "UIGroupText_eefb6b93-5ae1-42d3-a047-9aa8d80795c1",
+            "opacity": 1.0,
+            "outlineColor": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+            ],
+            "outlineWidth": 1.0,
+            "position": [
+                38.0,
+                -155.0
+            ],
+            "renderMode": "Rasterized",
+            "rotation": 0.0,
+            "scale": [
+                1.0,
+                1.0
+            ],
+            "scene": "Game",
+            "screen": "BackBuffer",
+            "sdfEnabled": true,
+            "size": [
+                125.0,
+                60.0
+            ],
+            "text": "雪の結晶",
             "type": "Text2D",
             "verticalAlign": "Center",
             "visible": true,
@@ -2646,7 +2748,7 @@
                 85.0,
                 42.0
             ],
-            "text": "0.0",
+            "text": "1.500秒",
             "type": "Text2D",
             "verticalAlign": "Center",
             "visible": true,
@@ -2953,6 +3055,57 @@
                 0.0
             ],
             "text": "ジャンプ",
+            "type": "Text2D",
+            "verticalAlign": "Top",
+            "visible": true,
+            "wordWrap": true
+        },
+        {
+            "anchorPoint": [
+                0.5,
+                0.5
+            ],
+            "atlasRasterSize": 128.0,
+            "characterSpacing": 0.0,
+            "color": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+            ],
+            "fontFamily": "x8y12pxDenkiChip",
+            "fontFile": "Assets/Font/dot.ttf",
+            "fontSize": 18.0,
+            "horizontalAlign": "Left",
+            "layer": "UI",
+            "lineSpacing": 1.0,
+            "name": "UIGroupText_5c2b1f88-a514-4d8e-bcb2-b3bae996f55e",
+            "opacity": 1.0,
+            "outlineColor": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+            ],
+            "outlineWidth": 2.0,
+            "position": [
+                -69.0,
+                -106.0
+            ],
+            "renderMode": "Rasterized",
+            "rotation": 0.0,
+            "scale": [
+                1.0,
+                1.0
+            ],
+            "scene": "Game",
+            "screen": "BackBuffer",
+            "sdfEnabled": true,
+            "size": [
+                0.0,
+                0.0
+            ],
+            "text": "Lv.3",
             "type": "Text2D",
             "verticalAlign": "Top",
             "visible": true,

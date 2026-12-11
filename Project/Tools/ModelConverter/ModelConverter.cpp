@@ -1,5 +1,5 @@
-#include "Render/Object/3d/Model/ModelAssetCatalog.h"
-#include "Render/Object/3d/Model/ModelCache.h"
+#include "Render/Object/3d/Model/Asset/ModelAssetCatalog.h"
+#include "Render/Object/3d/Model/Asset/ModelCache.h"
 #include <exception>
 #include <filesystem>
 #include <iostream>

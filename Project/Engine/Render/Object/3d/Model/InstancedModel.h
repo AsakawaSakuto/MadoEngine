@@ -1,6 +1,6 @@
 #pragma once
-#include "ModelSharedData.h"
-#include "ModelMaterialBuffer.h"
+#include "Resource/ModelSharedData.h"
+#include "Resource/ModelMaterialBuffer.h"
 #include "Render/Object/IRenderObject3d.h"
 #include "Utility/Light/LightManager.h"
 #include "SceneManager/SceneType.h"

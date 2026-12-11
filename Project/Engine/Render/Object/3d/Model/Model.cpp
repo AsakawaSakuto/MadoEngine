@@ -1,6 +1,6 @@
 #include "Model.h"
 #include "ModelManager.h"
-#include "SharedSkinningAnimation.h"
+#include "Resource/SharedSkinningAnimation.h"
 #include "Core/View/SRVManager.h"
 #include "Render/Shadow/ShadowMap.h"
 #include "Shader/RootSignatureManager.h"

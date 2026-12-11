@@ -1,6 +1,6 @@
 #include "ModelAssetImporter.h"
 #include "ModelImportIO.h"
-#include "../Animation/AnimationFunction.h"
+#include "../../Animation/AnimationFunction.h"
 #include "Utility/AssetKey.h"
 #include "Utility/Logger/Logger.h"
 #include <algorithm>

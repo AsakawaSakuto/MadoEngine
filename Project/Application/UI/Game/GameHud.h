@@ -102,7 +102,7 @@ namespace UI::Game {
 		/// @param gameSeed 表示するゲームSeed
 		void SetSeed(std::uint32_t gameSeed);
 
-		/// @brief Enemyダメージの通知表示を開始
+		/// @brief Enemyダメージの通知表示と撃破時のアイコン演出を開始
 		/// @param event 表示するダメージ通知
 		void ShowDamage(const Combat::DamageEvent& event);
 
@@ -110,7 +110,7 @@ namespace UI::Game {
 		/// @param damage 実際に減少したHP量
 		void ShowPlayerDamage(float damage);
 
-		/// @brief Playerのリソース獲得通知を表示
+		/// @brief Playerのリソース獲得通知とMoney獲得時のアイコン演出を開始
 		/// @param event 表示するリソース獲得通知
 		void ShowResourceGain(const Player::ResourceGainEvent& event);
 
@@ -129,6 +129,26 @@ namespace UI::Game {
 		void DrawImGui();
 
 	private:
+		/// @brief HUDカウンターのアイコンに適用する一往復の拡縮演出
+		class CounterIconAnimation {
+		public:
+			/// @brief 指定したHUDアイコンの拡縮演出を開始
+			/// @param groupName HUDグループ名
+			/// @param spriteName グループ内のSprite登録名
+			void Start(const char* groupName, const char* spriteName);
+
+			/// @brief ゲーム時間に合わせてアイコンの拡縮を更新
+			/// @param gameDeltaTime 停止状態を反映したゲーム経過時間
+			void Update(float gameDeltaTime);
+
+			/// @brief 編集時の配置へ復元して演出を終了
+			void Reset();
+
+		private:
+			MadoEngine::SpriteHandle sprite_{};
+			GameTimer timer_;
+		};
+
 		/// @brief PauseGroupの表示と子Group単位の選択拡大を同期
 		/// @param isPaused ゲームが一時停止中の場合はtrue
 		/// @param selectedIndex 選択中の項目番号、Continueから順に0から2
@@ -177,6 +197,8 @@ namespace UI::Game {
 		MapMiniMapObjectPositions miniMapObjectPositions_; // ミニマップ更新で再利用するオブジェクトの座標バッファ
 
 		// 戦闘と取得の通知
+		CounterIconAnimation moneyIconAnimation_;             // Money獲得時のアイコン演出
+		CounterIconAnimation killCountIconAnimation_;         // Enemy撃破時のアイコン演出
 		PlayerResourceGainView playerResourceGainView_;       // プレイヤーが得たリソースの増加量
 		PlayerDamageView playerDamageView_;                   // プレイヤーが受けたダメージの表示演出
 		DropObjectGetView dropObjectGetView_;                 // 特殊ドロップ取得時の通知演出

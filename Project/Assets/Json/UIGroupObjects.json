@@ -404,6 +404,24 @@
                     },
                     "target": "UIGroupSprite_3c0675d9-9cbf-4c3f-87f4-cf6ca9f97dab",
                     "type": "Sprite"
+                },
+                {
+                    "name": "LvText",
+                    "state": {
+                        "opacity": 1.0,
+                        "position": [
+                            -69.0,
+                            -106.0
+                        ],
+                        "rotation": 0.0,
+                        "scale": [
+                            1.0,
+                            1.0
+                        ],
+                        "visible": true
+                    },
+                    "target": "UIGroupText_7ba90002-e423-4230-9090-eebf82b544a0",
+                    "type": "Text"
                 }
             ],
             "id": "60d55a5a-6442-4f76-8899-52fd69e55ca5",
@@ -559,7 +577,7 @@
                         "opacity": 1.0,
                         "position": [
                             0.0,
-                            -4.0
+                            -1.0
                         ],
                         "rotation": 0.0,
                         "scale": [
@@ -1559,6 +1577,24 @@
                     },
                     "target": "UIGroupSprite_38580e4f-ba81-42e5-bde1-cb3e84ae2e79",
                     "type": "Sprite"
+                },
+                {
+                    "name": "LvText",
+                    "state": {
+                        "opacity": 1.0,
+                        "position": [
+                            -69.0,
+                            -106.0
+                        ],
+                        "rotation": 0.0,
+                        "scale": [
+                            1.0,
+                            1.0
+                        ],
+                        "visible": true
+                    },
+                    "target": "UIGroupText_5c2b1f88-a514-4d8e-bcb2-b3bae996f55e",
+                    "type": "Text"
                 }
             ],
             "id": "43b3ce32-f565-4e02-9295-ae7a677ccc0b",
@@ -1752,7 +1788,7 @@
                         "opacity": 1.0,
                         "position": [
                             640.0,
-                            128.0
+                            178.0
                         ],
                         "rotation": 0.0,
                         "scale": [
@@ -2028,7 +2064,7 @@
                         "opacity": 1.0,
                         "position": [
                             0.0,
-                            -3.0
+                            -1.0
                         ],
                         "rotation": 0.0,
                         "scale": [
@@ -2102,7 +2138,7 @@
                         "opacity": 1.0,
                         "position": [
                             2.0,
-                            -2.0
+                            -1.0
                         ],
                         "rotation": 0.0,
                         "scale": [
@@ -2519,6 +2555,24 @@
                     },
                     "target": "UIGroupSprite_33bd394b-cd86-490e-87be-7355e146a8e2",
                     "type": "Sprite"
+                },
+                {
+                    "name": "LvText",
+                    "state": {
+                        "opacity": 1.0,
+                        "position": [
+                            -69.0,
+                            -106.0
+                        ],
+                        "rotation": 0.0,
+                        "scale": [
+                            1.0,
+                            1.0
+                        ],
+                        "visible": true
+                    },
+                    "target": "UIGroupText_d3d30f7a-de2f-49d4-b258-7f0809f4c6ef",
+                    "type": "Text"
                 }
             ],
             "id": "190c2c8a-d566-4ceb-8b47-eb43d7f83827",

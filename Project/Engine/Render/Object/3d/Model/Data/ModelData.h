@@ -18,7 +18,7 @@
 #include <sstream>
 #include <filesystem>
 #include <stdexcept>
-#include "ModelImportIO.h"
+#include "../Asset/ModelImportIO.h"
 
 namespace MadoEngine::ModelImportSettings {
 

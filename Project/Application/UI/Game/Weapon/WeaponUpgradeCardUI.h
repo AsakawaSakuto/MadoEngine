@@ -64,6 +64,7 @@ namespace UI::Game {
 		struct CardContent {
 			std::string textureName;
 			std::string weaponName;
+			std::string weaponLevel;
 			std::string category;
 			std::string detail;
 			std::string newWeaponDescription;
@@ -93,6 +94,7 @@ namespace UI::Game {
 		std::array<MadoEngine::SpriteHandle, kCardSpriteCount> cardSprites_{};
 		MadoEngine::SpriteHandle cardIconSprite_{};
 		MadoEngine::TextHandle weaponNameText_{}; // 武器名とカテゴリを表示するテキスト
+		MadoEngine::TextHandle weaponLevelText_{};
 		MadoEngine::TextHandle categoryText_{};   // カテゴリ名とレアリティを表示するテキスト
 		MadoEngine::TextHandle newWeaponDescriptionText_{};
 		MadoEngine::TextHandle selectionText_{};  // 選択中を表示するテキスト

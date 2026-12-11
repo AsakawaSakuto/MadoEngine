@@ -170,9 +170,14 @@ namespace Enemy {
 			// 共有再生を使用できないモデルでは通常描画の個別骨格更新を従来の間隔に分散
 			model->SetDeferSkinningUntilDraw(true, 60, enemyId_);
 		}
+
+		// Elite属性の識別用にモデル上面へマーカーを重ねる
 		CreateEliteMarkerModel();
 
+		// 出現中は地中での移動を停止してPlayerへの向きと地表面への上昇を更新
 		ApplyModelTransform();
+
+		// 出現中は攻撃対象外のため状態異常を進行させず、通常状態へ移行後から更新
 		OnInitialized();
 	}
 

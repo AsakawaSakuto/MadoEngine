@@ -7,6 +7,13 @@
 
 namespace {
 
+using ModelPathSet = std::unordered_set<std::string, MadoEngine::AssetKey::Hash, MadoEngine::AssetKey::Equal>;
+
+struct ManifestModelPaths {
+	ModelPathSet baseModels;
+	ModelPathSet animationSources;
+};
+
 /// @brief 対応しているModel拡張子か確認
 /// @param path 確認するパス
 /// @return 対応している場合はtrue
@@ -43,11 +50,11 @@ bool TryGetModelType(const std::filesystem::path& modelRoot, const std::filesyst
 	return false;
 }
 
-/// @brief Animation専用として参照されるModelファイルを収集
+/// @brief Animation設定から基準ModelとClip参照先を収集
 /// @param modelRoot Modelルート
-/// @return 通常Model読み込みから除外する正規化済みパス集合
-std::unordered_set<std::string, MadoEngine::AssetKey::Hash, MadoEngine::AssetKey::Equal> CollectAnimationOnlyPaths(const std::filesystem::path& modelRoot) {
-	std::unordered_set<std::string, MadoEngine::AssetKey::Hash, MadoEngine::AssetKey::Equal> animationOnlyPaths;
+/// @return 基準ModelとClip参照先の正規化済みパス集合
+ManifestModelPaths CollectManifestModelPaths(const std::filesystem::path& modelRoot) {
+	ManifestModelPaths modelPaths;
 	for (auto it = std::filesystem::recursive_directory_iterator(modelRoot);
         it != std::filesystem::recursive_directory_iterator(); ++it) {
         const auto& entry = *it;
@@ -77,13 +84,21 @@ std::unordered_set<std::string, MadoEngine::AssetKey::Hash, MadoEngine::AssetKey
 			}
 
 			const std::filesystem::path manifestDirectory = entry.path().parent_path();
-			const std::string baseModelPath = (manifestDirectory / modelFile).lexically_normal().generic_string();
+			const std::filesystem::path baseModel = (manifestDirectory / modelFile).lexically_normal();
+			const std::string baseModelPath = baseModel.generic_string();
 			const auto clipsIterator = manifestJson.find("clips");
 			if (clipsIterator == manifestJson.end() || !clipsIterator->is_object()) {
 				continue;
 			}
 
-			// 基準Modelと異なる参照先だけをAnimation専用Assetとして除外
+			// Importerが基準Modelと同じ階層から読み込む設定だけを通常Modelの宣言として採用
+			const std::filesystem::path expectedManifest =
+				baseModel.parent_path() / (baseModel.stem().string() + ".animations.json");
+			if (MadoEngine::AssetKey::Equals(expectedManifest.generic_string(), entry.path().lexically_normal().generic_string())) {
+				modelPaths.baseModels.insert(baseModelPath);
+			}
+
+			// 基準Model自身を除き、別ファイルから取り込むClipだけを記録
 			for (const auto& [clipName, clipJson] : clipsIterator->items()) {
 				(void)clipName;
 				if (!clipJson.is_object()) {
@@ -95,7 +110,7 @@ std::unordered_set<std::string, MadoEngine::AssetKey::Hash, MadoEngine::AssetKey
 				}
 				const std::string sourcePath = (manifestDirectory / sourceFile).lexically_normal().generic_string();
 				if (!MadoEngine::AssetKey::Equals(sourcePath, baseModelPath)) {
-					animationOnlyPaths.insert(sourcePath);
+					modelPaths.animationSources.insert(sourcePath);
 				}
 			}
 		} catch (const nlohmann::json::exception& exception) {
@@ -106,7 +121,7 @@ std::unordered_set<std::string, MadoEngine::AssetKey::Hash, MadoEngine::AssetKey
 		}
 	}
 
-	return animationOnlyPaths;
+	return modelPaths;
 }
 
 } // namespace
@@ -118,7 +133,7 @@ std::vector<ModelAssetSource> ModelAssetCatalog::Collect(const std::filesystem::
     if (!std::filesystem::is_directory(modelRoot)) {
         return sources;
     }
-    const auto animationOnlyPaths = CollectAnimationOnlyPaths(modelRoot);
+    const auto manifestModelPaths = CollectManifestModelPaths(modelRoot);
 
     // 変換ツールと実行側で同じ対象を使用し、Animation専用ファイルの重複登録を防止
     for (auto it = std::filesystem::recursive_directory_iterator(modelRoot);
@@ -135,7 +150,10 @@ std::vector<ModelAssetSource> ModelAssetCatalog::Collect(const std::filesystem::
             continue;
         }
         const auto path = entry.path().lexically_normal();
-        if (animationOnlyPaths.contains(path.generic_string())) {
+
+        // 配布先に旧設定が残っていても、自身の設定で宣言された基準Modelの登録を優先
+        const std::string modelPath = path.generic_string();
+        if (manifestModelPaths.animationSources.contains(modelPath) && !manifestModelPaths.baseModels.contains(modelPath)) {
             continue;
         }
         ModelType type = ModelType::Static;

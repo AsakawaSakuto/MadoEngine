@@ -1,5 +1,5 @@
 #pragma once
-#include "ModelData.h"
+#include "../Data/ModelData.h"
 #include <cstddef>
 #include <d3d12.h>
 #include <vector>

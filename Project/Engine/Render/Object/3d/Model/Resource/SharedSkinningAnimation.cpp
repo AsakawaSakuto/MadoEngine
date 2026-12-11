@@ -1,5 +1,5 @@
 #include "SharedSkinningAnimation.h"
-#include "../Animation/AnimationFunction.h"
+#include "../../Animation/AnimationFunction.h"
 #include "Core/View/SRVManager.h"
 #include <cassert>
 #include <cmath>

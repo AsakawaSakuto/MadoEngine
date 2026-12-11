@@ -19,7 +19,7 @@
             "spawnInterval": 1.0,
             "tankSpawnRate": 0.0
         },
-        "maxAliveEnemies": 999,
+        "maxAliveEnemies": 100,
         "waves": [
             {
                 "eliteSpawnInterval": 19,
@@ -32,7 +32,7 @@
                 "moveSpeedIncreaseInterval": 60.0,
                 "name": "Wave 1",
                 "normalSpawnRate": 1.0,
-                "overTimeSpawnRate": 1.0,
+                "overTimeSpawnRate": 0.0,
                 "powerIncreaseAmount": 0.5,
                 "powerIncreaseInterval": 60.0,
                 "runnerSpawnRate": 0.0,

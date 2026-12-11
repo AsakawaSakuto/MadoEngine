@@ -41,7 +41,7 @@ public:
 	const std::string& GetClipName() const { return clip_.name; }
 
 private:
-	static constexpr std::uint32_t kPoseUpdateInterval = 3;
+	static constexpr std::uint32_t kPoseUpdateInterval = 2;
 
 	struct PhaseGroup {
 		SkinCluster skinCluster{};

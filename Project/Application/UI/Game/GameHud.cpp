@@ -7,11 +7,16 @@
 #include "Render/Object/2d/UIGroup/UIGroupManager.h"
 #include "Utility/Easing/Easing.h"
 #include <algorithm>
+#include <cmath>
 #include <format>
 
 namespace {
 	constexpr float kGameStartBandInitialScaleY = 8.0f; // 開始待機時の上下帯の初期縦倍率
 	constexpr float kPauseMenuSelectedScale = 1.1f;     // ポーズメニューの選択中項目に適用する拡大倍率
+
+	// WeaponIconの攻撃演出と同じ再生時間
+	constexpr float kCounterIconAnimationDuration = 0.15f;
+	constexpr float kCounterIconPeakScale = 1.25f;
 
 	constexpr float kUpgradeTextColorChangeTime = 0.5f;                   // 強化見出しの色相を1区間進める秒数
 	constexpr float kUpgradeTextPulseDuration = 0.6f;                     // 強化見出しの拡大演出を繰り返す周期（秒）
@@ -36,6 +41,65 @@ namespace {
 }
 
 namespace UI::Game {
+
+	void GameHud::CounterIconAnimation::Start(const char* groupName, const char* spriteName) {
+
+		// 獲得や撃破のたびに現在の登録先を解決し、Json再読込後のアイコンへ追従
+		auto& groupManager = MadoEngine::UIGroupManager::GetInstance();
+		const auto group = groupManager.Find(groupName, SceneType::Game);
+		for (const auto& element : groupManager.GetElements(group)) {
+			if (element.resolved && element.type == MadoEngine::UIGroupElementType::Sprite && element.name == spriteName) {
+				if (sprite_ != element.sprite) {
+					Reset();
+					sprite_ = element.sprite;
+				}
+				timer_.Start(kCounterIconAnimationDuration);
+				return;
+			}
+		}
+	}
+
+	void GameHud::CounterIconAnimation::Update(float gameDeltaTime) {
+		if (!timer_.IsActive()) {
+			return;
+		}
+
+		// 停止中は進行率を維持し、完了時や接続解除時は演出対象を解放
+		timer_.Update(gameDeltaTime);
+		Sprite* sprite = MySprite::TryGet(sprite_);
+		if (timer_.IsFinished() || !sprite || !sprite->HasAuthoringState() || sprite->IsFitToScreen()) {
+			Reset();
+			return;
+		}
+
+		const float scale = Easing::LerpBack(1.0f, kCounterIconPeakScale, timer_.GetProgress(),
+			EaseType::EaseOutCubic, EaseType::EaseInCubic);
+		const Transform2D baseTransform = sprite->GetAuthoringState().transform;
+
+		// 左上などにAnchorがある場合も中心を固定するため、拡大による中心の移動を親座標で相殺
+		const Vector2 centerOffset = (Vector2{ 0.5f, 0.5f } - sprite->GetAnchorPoint()) *
+			sprite->GetTextureSize() * baseTransform.scale * (1.0f - scale);
+		const float cosine = std::cos(baseTransform.rotate);
+		const float sine = std::sin(baseTransform.rotate);
+		sprite->SetPosition(baseTransform.translate + Vector2{
+			centerOffset.x * cosine - centerOffset.y * sine,
+			centerOffset.x * sine + centerOffset.y * cosine,
+		});
+		sprite->SetScale(baseTransform.scale * scale);
+	}
+
+	void GameHud::CounterIconAnimation::Reset() {
+		Sprite* sprite = MySprite::TryGet(sprite_);
+
+		// 接続解除済みのSpriteは解除時に編集値へ戻るため、編集用設定を持つ対象だけを復元
+		if (sprite && sprite->HasAuthoringState()) {
+			const Transform2D baseTransform = sprite->GetAuthoringState().transform;
+			sprite->SetPosition(baseTransform.translate);
+			sprite->SetScale(baseTransform.scale);
+		}
+		sprite_ = {};
+		timer_.Reset();
+	}
 
 	void GameHud::Initialize(int weaponSlotCount, const Relic::System& relicSystem,
 		const MapMiniMapData& miniMapData, std::uint32_t gameSeed) {
@@ -71,6 +135,8 @@ namespace UI::Game {
 
 	void GameHud::Finalize() {
 		controllerInputFeedback_.Reset();
+		moneyIconAnimation_.Reset();
+		killCountIconAnimation_.Reset();
 		massiveEnemySpawnTimer_.Reset();
 		isMassiveEnemySpawnJustStarted_ = false;
 		UpdateMassiveEnemySpawnPresentation(0.0f);
@@ -99,6 +165,8 @@ namespace UI::Game {
 		ApplyStaticVisibility(isVisible);
 		if (!isVisible) {
 			controllerInputFeedback_.Reset();
+			moneyIconAnimation_.Reset();
+			killCountIconAnimation_.Reset();
 			UpdateUpgradePresentation(0.0f, false);
 			UpdatePausePresentation(false);
 		}
@@ -127,8 +195,10 @@ namespace UI::Game {
 	void GameHud::Update(float deltaTime, float gameDeltaTime, const GameHudState& state,
 		const Weapon::Inventory& inventory, const Camera& camera) {
 
-		// 武器のCooldownと攻撃演出はゲーム停止へ追従し、選択中のゲージ演出とFPSは実時間で継続
+		// 武器のCooldownと各アイコンの演出はゲーム停止へ追従し、選択中のゲージ演出とFPSは実時間で継続
 		weaponIconUI_.Update(gameDeltaTime, inventory);
+		moneyIconAnimation_.Update(gameDeltaTime);
+		killCountIconAnimation_.Update(gameDeltaTime);
 		expGauge_.Update(state.playerStatus.currentExp, state.playerStatus.expToNextLevel);
 		expGauge_.IsUpgrade(state.isWaitingUpgradeSelection, deltaTime);
 		healthGauge_.Update(state.playerPosition, state.playerStatus.currentHealth,
@@ -185,10 +255,20 @@ namespace UI::Game {
 
 	void GameHud::ShowDamage(const Combat::DamageEvent& event) {
 		enemyDamageView_.Spawn(event);
+
+		// 同じダメージ通知から撃破確定時だけ開始し、武器と状態異常による撃破を共通化
+		if (isVisible_ && event.wasKilled) {
+			killCountIconAnimation_.Start("KillCountUI", "KillCountSprite");
+		}
 	}
 
 	void GameHud::ShowResourceGain(const Player::ResourceGainEvent& event) {
 		playerResourceGainView_.Spawn(event.type, event.amount);
+
+		// Moneyの獲得通知で開始し、支払いによる残高の減少では演出の起動を回避
+		if (isVisible_ && event.type == Player::ResourceGainType::Money) {
+			moneyIconAnimation_.Start("MoneyUI", "Sprite");
+		}
 	}
 
 	void GameHud::ShowPlayerDamage(float damage) {

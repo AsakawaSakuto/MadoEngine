@@ -12,6 +12,23 @@ namespace Weapon {
 		constexpr std::size_t kChoiceCount = 3;
 		constexpr const char* kUpgradeTimingSoundKey = "UpgradeTiming";
 
+		/// @brief 武器強化レアリティごとのレベル帯別抽選ウェイト
+		struct UpgradeRarityWeight {
+			Rarity rarity;
+			std::array<int, 3> weights;
+		};
+
+		constexpr int kMidRarityTierLevel = 5;
+		constexpr int kHighRarityTierLevel = 10;
+
+		// 武器強化専用のウェイトを低・中・高レベル帯の順に定義
+		constexpr std::array kUpgradeRarityWeights = {
+			UpgradeRarityWeight{ Rarity::Uncommon,  { 69, 57, 45 } },
+			UpgradeRarityWeight{ Rarity::Rare,      { 25, 30, 35 } },
+			UpgradeRarityWeight{ Rarity::Epic,      { 5,  10, 15 } },
+			UpgradeRarityWeight{ Rarity::Legendary, { 1,  3,  5 } },
+		};
+
 		/// @brief 二つの強化値が表示精度内で一致するか確認
 		/// @param left 比較する強化値
 		/// @param right 比較する強化値
@@ -240,7 +257,8 @@ namespace Weapon {
 
 			const int statIndex = random_.Int(0, static_cast<int>(selectableStats.size()) - 1);
 			const UpgradeStatType statType = selectableStats[static_cast<std::size_t>(statIndex)];
-			const Rarity rarity = DrawRarity();
+			const int currentWeaponLevel = weapon->GetUpgradeLevel();
+			const Rarity rarity = DrawRarity(currentWeaponLevel);
 			const UpgradeValue* upgradeValue = weapon->GetUpgradeValue(statType);
 			float calculatedAmount = 0.0f;
 			float upgradedValue = 0.0f;
@@ -256,6 +274,7 @@ namespace Weapon {
 
 			choice.choiceType = UpgradeChoiceType::OwnedWeaponUpgrade;
 			choice.choiceTypeDisplayName = "所持武器を強化";
+			choice.currentWeaponLevel = currentWeaponLevel;
 			choice.statType = statType;
 			choice.rarity = rarity;
 			choice.currentValue = upgradeValue->value;
@@ -279,29 +298,33 @@ namespace Weapon {
 		return true;
 	}
 
-	Rarity UpgradeSystem::DrawRarity() {
+	Rarity UpgradeSystem::DrawRarity(int weaponLevel) {
+
+		// 強化前の武器レベルに対応する抽選ウェイトの列を選択
+		std::size_t weightIndex = 0;
+		if (weaponLevel >= kHighRarityTierLevel) {
+			weightIndex = 2;
+		} else if (weaponLevel >= kMidRarityTierLevel) {
+			weightIndex = 1;
+		}
+
 		int totalWeight = 0;
-		for (const RarityDefinition& definition : kRarityDefinitions) {
-			totalWeight += definition.selectionWeight;
+		for (const UpgradeRarityWeight& entry : kUpgradeRarityWeights) {
+			totalWeight += entry.weights[weightIndex];
 		}
 
 		const int draw = random_.Int(1, totalWeight);
 		int cumulativeWeight = 0;
-		Rarity fallbackRarity = Rarity::Uncommon;
 
 		// 累積区間へ抽選値を対応付けて重み付きレアリティを決定
-		for (const RarityDefinition& definition : kRarityDefinitions) {
-			if (definition.selectionWeight <= 0) {
-				continue;
-			}
-			fallbackRarity = definition.rarity;
-			cumulativeWeight += definition.selectionWeight;
+		for (const UpgradeRarityWeight& entry : kUpgradeRarityWeights) {
+			cumulativeWeight += entry.weights[weightIndex];
 			if (draw <= cumulativeWeight) {
-				return definition.rarity;
+				return entry.rarity;
 			}
 		}
 
-		return fallbackRarity;
+		return Rarity::Uncommon;
 	}
 
 	bool UpgradeSystem::SelectChoice(std::size_t choiceIndex, std::uint64_t generation, Inventory& inventory) {

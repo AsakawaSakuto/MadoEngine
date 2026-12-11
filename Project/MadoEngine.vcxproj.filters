@@ -268,6 +268,15 @@
     <Filter Include="Engine\Render\Object\3d\Model">
       <UniqueIdentifier>{85B93A5B-F06B-564D-8ED6-E6F9C01EDF5C}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Engine\Render\Object\3d\Model\Asset">
+      <UniqueIdentifier>{8ED5DF01-D6E5-4A5C-A81B-DCC6B57C9BFA}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Render\Object\3d\Model\Resource">
+      <UniqueIdentifier>{6CDD82CD-8F76-4566-8F3A-4830B9B89FF7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Render\Object\3d\Model\Data">
+      <UniqueIdentifier>{60CEA50E-3A28-4649-A195-13F64CD6961D}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Engine\Render\Object\3d\Particle">
       <UniqueIdentifier>{C02153FD-B7BF-5B40-938C-F4E261C99655}</UniqueIdentifier>
     </Filter>
@@ -858,6 +867,9 @@
     <ClCompile Include="Engine\Render\Object\3d\Animation\Animator.cpp">
       <Filter>Engine\Render\Object\3d\Animation</Filter>
     </ClCompile>
+    <ClCompile Include="Engine\Render\Object\3d\Animation\AnimationProfiler.cpp">
+      <Filter>Engine\Render\Object\3d\Animation</Filter>
+    </ClCompile>
     <ClCompile Include="Engine\Render\Object\3d\EffectSequence\EffectSequenceAsset.cpp">
       <Filter>Engine\Render\Object\3d\EffectSequence</Filter>
     </ClCompile>
@@ -885,26 +897,26 @@
     <ClCompile Include="Engine\Render\Object\3d\Model\Model.cpp">
       <Filter>Engine\Render\Object\3d\Model</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Render\Object\3d\Model\ModelAssetCatalog.cpp">
-      <Filter>Engine\Render\Object\3d\Model</Filter>
+    <ClCompile Include="Engine\Render\Object\3d\Model\Asset\ModelAssetCatalog.cpp">
+      <Filter>Engine\Render\Object\3d\Model\Asset</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Render\Object\3d\Model\ModelAssetImporter.cpp">
-      <Filter>Engine\Render\Object\3d\Model</Filter>
+    <ClCompile Include="Engine\Render\Object\3d\Model\Asset\ModelAssetImporter.cpp">
+      <Filter>Engine\Render\Object\3d\Model\Asset</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Render\Object\3d\Model\ModelCache.cpp">
-      <Filter>Engine\Render\Object\3d\Model</Filter>
+    <ClCompile Include="Engine\Render\Object\3d\Model\Asset\ModelCache.cpp">
+      <Filter>Engine\Render\Object\3d\Model\Asset</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Render\Object\3d\Model\ModelManager.cpp">
       <Filter>Engine\Render\Object\3d\Model</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Render\Object\3d\Model\ModelMaterialBuffer.cpp">
-      <Filter>Engine\Render\Object\3d\Model</Filter>
+    <ClCompile Include="Engine\Render\Object\3d\Model\Resource\ModelMaterialBuffer.cpp">
+      <Filter>Engine\Render\Object\3d\Model\Resource</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Render\Object\3d\Model\ModelSharedData.cpp">
-      <Filter>Engine\Render\Object\3d\Model</Filter>
+    <ClCompile Include="Engine\Render\Object\3d\Model\Resource\ModelSharedData.cpp">
+      <Filter>Engine\Render\Object\3d\Model\Resource</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Render\Object\3d\Model\SharedSkinningAnimation.cpp">
-      <Filter>Engine\Render\Object\3d\Model</Filter>
+    <ClCompile Include="Engine\Render\Object\3d\Model\Resource\SharedSkinningAnimation.cpp">
+      <Filter>Engine\Render\Object\3d\Model\Resource</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Render\Object\3d\Particle\CpuParticleEmitterRuntime.cpp">
       <Filter>Engine\Render\Object\3d\Particle</Filter>
@@ -1779,6 +1791,9 @@
     <ClInclude Include="Engine\Render\Object\3d\Animation\Animator.h">
       <Filter>Engine\Render\Object\3d\Animation</Filter>
     </ClInclude>
+    <ClInclude Include="Engine\Render\Object\3d\Animation\AnimationProfiler.h">
+      <Filter>Engine\Render\Object\3d\Animation</Filter>
+    </ClInclude>
     <ClInclude Include="Engine\Render\Object\3d\EffectSequence\EffectSequenceAsset.h">
       <Filter>Engine\Render\Object\3d\EffectSequence</Filter>
     </ClInclude>
@@ -1815,35 +1830,35 @@
     <ClInclude Include="Engine\Render\Object\3d\Model\Model.h">
       <Filter>Engine\Render\Object\3d\Model</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Render\Object\3d\Model\ModelAssetCatalog.h">
-      <Filter>Engine\Render\Object\3d\Model</Filter>
+    <ClInclude Include="Engine\Render\Object\3d\Model\Asset\ModelAssetCatalog.h">
+      <Filter>Engine\Render\Object\3d\Model\Asset</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Render\Object\3d\Model\ModelAssetImporter.h">
-      <Filter>Engine\Render\Object\3d\Model</Filter>
+    <ClInclude Include="Engine\Render\Object\3d\Model\Asset\ModelAssetImporter.h">
+      <Filter>Engine\Render\Object\3d\Model\Asset</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Render\Object\3d\Model\ModelCache.h">
-      <Filter>Engine\Render\Object\3d\Model</Filter>
+    <ClInclude Include="Engine\Render\Object\3d\Model\Asset\ModelCache.h">
+      <Filter>Engine\Render\Object\3d\Model\Asset</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Render\Object\3d\Model\ModelData.h">
-      <Filter>Engine\Render\Object\3d\Model</Filter>
+    <ClInclude Include="Engine\Render\Object\3d\Model\Data\ModelData.h">
+      <Filter>Engine\Render\Object\3d\Model\Data</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Render\Object\3d\Model\ModelImportIO.h">
-      <Filter>Engine\Render\Object\3d\Model</Filter>
+    <ClInclude Include="Engine\Render\Object\3d\Model\Asset\ModelImportIO.h">
+      <Filter>Engine\Render\Object\3d\Model\Asset</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Render\Object\3d\Model\ModelManager.h">
       <Filter>Engine\Render\Object\3d\Model</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Render\Object\3d\Model\ModelMaterialBuffer.h">
-      <Filter>Engine\Render\Object\3d\Model</Filter>
+    <ClInclude Include="Engine\Render\Object\3d\Model\Resource\ModelMaterialBuffer.h">
+      <Filter>Engine\Render\Object\3d\Model\Resource</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Render\Object\3d\Model\ModelSharedData.h">
-      <Filter>Engine\Render\Object\3d\Model</Filter>
+    <ClInclude Include="Engine\Render\Object\3d\Model\Resource\ModelSharedData.h">
+      <Filter>Engine\Render\Object\3d\Model\Resource</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Render\Object\3d\Model\SharedSkinningAnimation.h">
-      <Filter>Engine\Render\Object\3d\Model</Filter>
+    <ClInclude Include="Engine\Render\Object\3d\Model\Resource\SharedSkinningAnimation.h">
+      <Filter>Engine\Render\Object\3d\Model\Resource</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Render\Object\3d\Model\ModelType.h">
-      <Filter>Engine\Render\Object\3d\Model</Filter>
+    <ClInclude Include="Engine\Render\Object\3d\Model\Data\ModelType.h">
+      <Filter>Engine\Render\Object\3d\Model\Data</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Render\Object\3d\Model\MyInstancedModel.h">
       <Filter>Engine\Render\Object\3d\Model</Filter>

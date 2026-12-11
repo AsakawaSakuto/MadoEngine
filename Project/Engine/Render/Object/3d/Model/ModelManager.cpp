@@ -1,5 +1,5 @@
 #include "ModelManager.h"
-#include "ModelAssetCatalog.h"
+#include "Asset/ModelAssetCatalog.h"
 #include "Utility/Json/Core/JsonFile.h"
 #include "Utility/Logger/Logger.h"
 #include <algorithm>

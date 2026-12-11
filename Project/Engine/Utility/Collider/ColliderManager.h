@@ -36,10 +36,10 @@ public:
 	};
 
 	struct ColliderInfo {
-		std::string actorName;         // 固有ID (例: "Enemy_0001")
-		CollisionTag tag;              // グループ (例: CollisionTag::Enemy)
-		ColliderShape* pShape = nullptr;       // 形状データ (std::variant)
-		Vector3* pPosition = nullptr;  // アクターの現在座標へのポインタ
+		std::string actorName;           // 固有ID (例: "Enemy_0001")
+		CollisionTag tag;                // グループ (例: CollisionTag::Enemy)
+		ColliderShape* pShape = nullptr; // 形状データ (std::variant)
+		Vector3* pPosition = nullptr;    // アクターの現在座標へのポインタ
 		const bool* pIsActive = nullptr; // 有効状態への参照、未指定時は常時有効
 		CollisionCallback onHit = nullptr;
 		float weight = 0.0f;           // 押し戻されにくさ (0.0: 通常, 1.0: 完全固定)
