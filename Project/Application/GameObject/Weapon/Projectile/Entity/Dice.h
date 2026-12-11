@@ -2,10 +2,15 @@
 #include "../IProjectile.h"
 
 namespace Projectile {
+	class Manager;
 
 	/// @brief 敵との接触地点で範囲攻撃を生成するProjectile
 	class Dice : public IProjectile {
 	public:
+		/// @brief 派生Projectileの管理先を指定してDiceを構築
+		/// @param projectileManager 派生Projectileの管理先
+		explicit Dice(Manager& projectileManager);
+
 		/// @brief Diceのデストラクタ
 		~Dice() override;
 
@@ -25,6 +30,8 @@ namespace Projectile {
 		bool DealsContactDamage() const override { return false; }
 
 	private:
+		Manager& projectileManager_;
+
 		static constexpr float kModelScale = 0.3f;
 		static constexpr float kHitRadius = 0.5f;
 		static constexpr float kRotationSpeed = 8.0f;

@@ -14,6 +14,10 @@ namespace Enemy {
 	/// @brief 時間経過に応じてEnemyの生成要求を発行するクラス
 	class Spawner {
 	public:
+		/// @brief EnemyとWaveの共通設定を指定して生成クラスを構築
+		/// @param settings EnemyとWaveの共通設定
+		explicit Spawner(const Settings& settings);
+
 		/// @brief Enemy::Spawnerを初期化
 		/// @param player 生成位置の基準になるPlayer
 		/// @param enemyManager Enemyの生成要求を登録するManager
@@ -122,6 +126,7 @@ namespace Enemy {
 		/// @return 新しく生成するEnemyのステータス
 		Data::Status CalculateSpawnStatus(Data::Type type) const;
 
+		const Settings& settings_;
 		Player::Base* player_ = nullptr;
 		Manager* enemyManager_ = nullptr;
 		SceneType sceneType_ = SceneType::None;

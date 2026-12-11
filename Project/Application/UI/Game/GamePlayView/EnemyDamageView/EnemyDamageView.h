@@ -18,10 +18,18 @@ namespace MadoEngine {
 	class Text;
 }
 
+namespace Enemy::StatusEffect {
+	class VisualSettings;
+}
+
 namespace UI::Game {
 	/// @brief Enemyへのダメージ内容をワールド座標へ追従表示するビュー
 	class EnemyDamageView {
 	public:
+		/// @brief 状態異常の表示設定を指定してダメージビューを構築
+		/// @param visualSettings Enemyの外観と共通の状態異常表示設定
+		explicit EnemyDamageView(Enemy::StatusEffect::VisualSettings& visualSettings);
+
 		/// @brief ダメージ表示用オブジェクトプールを初期化
 		void Initialize();
 
@@ -98,6 +106,7 @@ namespace UI::Game {
 			const Camera& camera,
 			Vector2& outScreenPosition) const;
 
+		Enemy::StatusEffect::VisualSettings& visualSettings_;
 		std::array<DamageViewSlot, kPoolSize> slots_;
 		std::size_t nextSlotIndex_ = 0;
 		std::uint64_t spawnSequence_ = 0;

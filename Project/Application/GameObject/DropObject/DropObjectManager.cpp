@@ -17,11 +17,6 @@ namespace DropObject {
 		constexpr int kEliteSpecialDropChancePercent = 35;
 	}
 
-	Manager& Manager::GetInstance() {
-		static Manager instance;
-		return instance;
-	}
-
 	void Manager::Initialize() {
 		Clear();
 		InitializePool(expPool_, Type::Exp, 0);

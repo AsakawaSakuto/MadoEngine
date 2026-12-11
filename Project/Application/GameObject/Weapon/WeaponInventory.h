@@ -18,6 +18,10 @@ namespace Weapon {
 	/// @brief 武器のインベントリを管理するクラス
 	class Inventory {
 	public:
+		/// @brief Projectile管理先を指定してインベントリを構築
+		/// @param projectileManager 装備中の武器が生成するProjectileの管理先
+		explicit Inventory(Projectile::Manager& projectileManager);
+
 		/// @brief 初期武器と空きスロットを設定してインベントリを初期化
 		/// @param type 初期装備の武器種類、武器なしの場合はNone
 		/// @param slotCount 武器スロット数
@@ -116,6 +120,7 @@ namespace Weapon {
 		int slotCount_ = 6; // 武器スロットの数
 		int attackTargetCandidateCount_ = 2; // 近い順で抽選候補とするEnemy数の上限
 		Projectile::Type selectedAddWeaponType_ = Projectile::Type::Pistol;
+		Projectile::Manager& projectileManager_;
 		std::vector<std::unique_ptr<BaseWeapon>> weapons_;
 		std::vector<WeaponAttackEvent> weaponAttackEvents_;
 		std::vector<InventoryChangeEvent> inventoryChangeEvents_;

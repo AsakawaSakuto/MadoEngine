@@ -68,23 +68,23 @@ namespace Enemy {
 	}
 
 	Vector3 Boss::GetModelScale() const {
-		const float scaleMultiplier = Settings::GetInstance().GetTypeSettings(Data::Type::Boss).scaleMultiplier;
+		const float scaleMultiplier = GetSettings().GetTypeSettings(Data::Type::Boss).scaleMultiplier;
 		return { scaleMultiplier, scaleMultiplier, scaleMultiplier };
 	}
 
 	Vector3 Boss::GetModelOffset() const {
-		const float radius = Settings::GetInstance().GetTypeSettings(Data::Type::Boss).movementColliderRadius;
+		const float radius = GetSettings().GetTypeSettings(Data::Type::Boss).movementColliderRadius;
 		return { 0.0f, -radius, 0.0f };
 	}
 
 	Sphere Boss::CreateMovementCollider() const {
 		Sphere sphere;
-		sphere.radius = Settings::GetInstance().GetTypeSettings(Data::Type::Boss).movementColliderRadius;
+		sphere.radius = GetSettings().GetTypeSettings(Data::Type::Boss).movementColliderRadius;
 		return sphere;
 	}
 
 	AABB Boss::CreateHitCollider() const {
-		const TypeSettings& settings = Settings::GetInstance().GetTypeSettings(Data::Type::Boss);
+		const TypeSettings& settings = GetSettings().GetTypeSettings(Data::Type::Boss);
 		AABB aabb;
 		aabb.min = settings.hitboxMin;
 		aabb.max = settings.hitboxMax;

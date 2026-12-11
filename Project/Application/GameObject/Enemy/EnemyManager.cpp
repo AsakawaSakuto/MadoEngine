@@ -1,6 +1,7 @@
 #include "EnemyManager.h"
 #include "Audio/MyAudio.h"
 #include "EnemyFactory.h"
+#include "EnemySettings.h"
 #include "GameObject/Player/Player.h"
 #include "GameObject/Weapon/Projectile/ProjectileManager.h"
 #include "Utility/Logger/Logger.h"
@@ -9,6 +10,7 @@
 #include <cmath>
 #include <limits>
 #include <unordered_map>
+#include <utility>
 
 namespace Enemy {
 	namespace {
@@ -139,6 +141,10 @@ namespace Enemy {
 		}
 	}
 
+	Manager::Manager(const Settings& settings, const StatusEffect::VisualSettings& visualSettings,
+		DeathRewardCallback requestDeathReward)
+		: settings_(settings), visualSettings_(visualSettings), requestDeathReward_(std::move(requestDeathReward)) {}
+
 	void Manager::Initialize(Player::Base* player) {
 		Clear();
 		player_ = player;
@@ -146,7 +152,7 @@ namespace Enemy {
 	}
 
 	void Manager::Spawn(const SpawnDesc& desc) {
-		std::unique_ptr<Base> enemy = Factory::Create(desc.type);
+		std::unique_ptr<Base> enemy = Factory::Create(desc.type, settings_, visualSettings_, requestDeathReward_);
 		if (!enemy) {
 			Logger::Output("未対応の種類が指定されたためEnemyの生成に失敗しました", Logger::Level::Warning);
 			return;
@@ -169,7 +175,7 @@ namespace Enemy {
 	void Manager::SpawnBoss(const Vector3& position, SceneType sceneType) {
 		SpawnDesc desc;
 		desc.position = position;
-		desc.status = Factory::CreateDefaultStatus(Data::Type::Boss);
+		desc.status = settings_.GetTypeSettings(Data::Type::Boss).status;
 		desc.type = Data::Type::Boss;
 		desc.bonusType = Data::BonusType::None;
 		desc.sceneType = sceneType;
@@ -210,7 +216,7 @@ namespace Enemy {
 		}
 	}
 
-	void Manager::ResolveAfterCollision() {
+	void Manager::ResolveAfterCollision(Projectile::Manager& projectileManager) {
 
 		// 全EnemyへCollider解決結果を反映してから相互作用と削除をまとめて処理
 		for (std::unique_ptr<Base>& enemy : enemies_) {
@@ -223,7 +229,7 @@ namespace Enemy {
 		}
 
 		DeactivateEnemiesOutsidePlayerRange();
-		ProcessProjectileHits();
+		ProcessProjectileHits(projectileManager);
 		ProcessPlayerCollisions();
 		RemoveInactiveEnemies();
 	}
@@ -424,7 +430,7 @@ namespace Enemy {
 		}
 	}
 
-	void Manager::ProcessProjectileHits() {
+	void Manager::ProcessProjectileHits(Projectile::Manager& projectileManager) {
 		std::vector<Projectile::EnemyTargetInfo> enemyTargets;
 		enemyTargets.reserve(enemies_.size());
 
@@ -442,7 +448,7 @@ namespace Enemy {
 		}
 
 		std::vector<Projectile::HitInfo> projectileHitInfos;
-		Projectile::Manager::GetInstance().CollectHitsAgainst(enemyTargets, projectileHitInfos);
+		projectileManager.CollectHitsAgainst(enemyTargets, projectileHitInfos);
 		damageEvents_.reserve(damageEvents_.size() + projectileHitInfos.size());
 		for (const Projectile::HitInfo& hitInfo : projectileHitInfos) {
 			const auto enemyIterator = enemiesById.find(hitInfo.enemyId);

@@ -3,6 +3,8 @@
 
 namespace Projectile {
 
+	FireBall::FireBall(Manager& projectileManager) : projectileManager_(projectileManager) {}
+
 	FireBall::~FireBall() {
 		StopEffectSequence();
 
@@ -40,7 +42,7 @@ namespace Projectile {
 
 		// Map外への到達と寿命切れのどちらでも終端Explosionを生成
 		if (!MyCollider::IsHitWithTag(objectName_, CollisionTag::MapLimitBox) || lifeTimer_.IsFinished()) {
-			Explosion::SpawnFromProjectile(*this, sizeRate_, kExplosionDamageRate);
+			Explosion::SpawnFromProjectile(projectileManager_, *this, sizeRate_, kExplosionDamageRate);
 			isDead_ = true;
 			return;
 		}
@@ -55,7 +57,7 @@ namespace Projectile {
 	void FireBall::OnEnemyHit() {
 
 		// 本体の貫通状態とは独立して接触地点へ範囲攻撃を生成
-		Explosion::SpawnFromProjectile(*this, sizeRate_, kExplosionDamageRate);
+		Explosion::SpawnFromProjectile(projectileManager_, *this, sizeRate_, kExplosionDamageRate);
 	}
 
 	void FireBall::StartEffectSequence() {

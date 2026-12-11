@@ -41,6 +41,10 @@ public:
 	/// @return JarのEventObject名
 	std::string_view GetEventObjectName() const override { return "Jar"; }
 
+	/// @brief 取得時に特殊Dropを抽選する要求を取得
+	/// @return Jarの位置を含む抽選要求
+	MapEventRequest GetInteractionRequest() const override;
+
 	/// @brief 成功したJar取得の種別を取得
 	/// @return 経験値またはお金のJar取得通知
 	MapInteractionEvent GetInteractionEvent() const override;

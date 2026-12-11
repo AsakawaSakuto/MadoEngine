@@ -4,6 +4,8 @@
 
 namespace Projectile {
 
+	Dice::Dice(Manager& projectileManager) : projectileManager_(projectileManager) {}
+
 	Dice::~Dice() {
 
 		// Colliderを先に解除し、破棄後の座標や形状を参照させないよう寿命を同期
@@ -58,6 +60,6 @@ namespace Projectile {
 	}
 
 	void Dice::OnEnemyHit() {
-		Explosion::SpawnFromProjectile(*this, sizeRate_, kExplosionDamageRate);
+		Explosion::SpawnFromProjectile(projectileManager_, *this, sizeRate_, kExplosionDamageRate);
 	}
 }

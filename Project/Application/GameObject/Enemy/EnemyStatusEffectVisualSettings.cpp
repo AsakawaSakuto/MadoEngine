@@ -2,11 +2,6 @@
 
 namespace Enemy::StatusEffect {
 
-	VisualSettings& VisualSettings::GetInstance() {
-		static VisualSettings instance;
-		return instance;
-	}
-
 	const VisualStyle& VisualSettings::Get(Type type) const {
 		const std::size_t index = static_cast<std::size_t>(type);
 		if (index >= styles_.size()) {

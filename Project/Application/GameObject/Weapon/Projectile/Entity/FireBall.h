@@ -3,9 +3,14 @@
 #include <string>
 
 namespace Projectile {
+	class Manager;
 
 	class FireBall : public IProjectile {
 	public:
+		/// @brief 派生Projectileの管理先を指定してFireBallを構築
+		/// @param projectileManager 派生Projectileの管理先
+		explicit FireBall(Manager& projectileManager);
+
 		/// @brief FireBallのデストラクタ
 		~FireBall() override;
 
@@ -21,6 +26,8 @@ namespace Projectile {
 		void OnEnemyHit() override;
 
 	private:
+		Manager& projectileManager_;
+
 		/// @brief FireBall Effect Sequenceのループ再生を開始
 		void StartEffectSequence();
 

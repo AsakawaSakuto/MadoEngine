@@ -4,7 +4,10 @@
 #include "GameObject/Player/Player.h"
 #include "GameObject/Map/Map.h"
 #include "GameObject/Map/MapLimit.h"
+#include "GameObject/DropObject/DropObjectManager.h"
 #include "GameObject/Enemy/EnemyManager.h"
+#include "GameObject/Enemy/EnemySettings.h"
+#include "GameObject/Enemy/EnemyStatusEffectVisualSettings.h"
 #include "GameObject/Enemy/EnemySpawner.h"
 #include "GameObject/Weapon/WeaponInventory.h"
 #include "GameObject/Weapon/WeaponUpgradeSystem.h"
@@ -127,6 +130,11 @@ private:
 	/// @brief Enemyダメージ通知を効果音とHUDとプレイ記録へ配送
 	void DispatchDamageEvents();
 
+	/// @brief Enemyの撃破報酬を撃破位置に生成
+	/// @param position 撃破位置のワールド座標
+	/// @param bonusType 撃破したEnemyの属性
+	void SpawnEnemyDeathRewards(const Vector3& position, Enemy::Data::BonusType bonusType);
+
 	/// @brief Mapのイベント要求を対応するゲームSystemへ配送
 	void DispatchMapEventRequests();
 
@@ -174,12 +182,17 @@ private:
 	ColliderShape mapLimitBox_;
 	Vector3 mapLimitBoxPos_;
 
+	// 武器のデストラクタからの破棄予約に備え、Projectile管理先は武器より後に破棄
+	Projectile::Manager projectileManager_;
+	DropObject::Manager dropObjectManager_;
+	Enemy::Settings enemySettings_;
+	Enemy::StatusEffect::VisualSettings enemyVisualSettings_;
+
+	// PlayerとManagerを参照する側が先に破棄されるよう依存先を先に宣言
 	std::unique_ptr<Player::Base> player_;
-
 	std::unique_ptr<Map> map_;
-
-	std::unique_ptr<Enemy::Manager> enemyManager_;
-	std::unique_ptr<Enemy::Spawner> enemySpawner_;
+	Enemy::Manager enemyManager_;
+	Enemy::Spawner enemySpawner_;
 #ifdef USE_IMGUI
 	std::unique_ptr<Enemy::Editor> enemyEditor_;
 	std::unique_ptr<Weapon::StatusEditor> weaponStatusEditor_;

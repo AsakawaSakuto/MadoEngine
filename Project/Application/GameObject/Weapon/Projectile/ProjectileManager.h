@@ -43,9 +43,14 @@ namespace Projectile {
 
 	class Manager {
 	public:
-		/// @brief ProjectileManagerのインスタンスを取得
-		/// @return ProjectileManagerのインスタンス
-		static Manager& GetInstance();
+		/// @brief Scene専用のProjectile管理クラスを構築
+		Manager() = default;
+
+		// 管理中の派生Projectileが保持する参照を保護するため移動と複製を禁止
+		Manager(const Manager&) = delete;
+		Manager& operator=(const Manager&) = delete;
+		Manager(Manager&&) = delete;
+		Manager& operator=(Manager&&) = delete;
 
 		/// @brief すべてのProjectileを更新
 		/// @param deltaTime 前フレームからの経過時間

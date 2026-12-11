@@ -5,6 +5,9 @@ namespace Enemy {
 
 	/// @brief 状態遷移による追跡と突進を持つBoss Enemyクラス
 	class Boss final : public Base {
+	public:
+		using Base::Base;
+
 	protected:
 		/// @brief Bossの行動状態を初期化
 		void OnInitialized() override;

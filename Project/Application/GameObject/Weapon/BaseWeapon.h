@@ -1,16 +1,23 @@
 #pragma once
 #include "UtilityHeaders.h"
-#include "Projectile/ProjectileManager.h"
 #include "Projectile/ProjectileStatus.h"
 #include <cstdint>
 #include <span>
 #include <string>
 #include <vector>
 
+namespace Projectile {
+	class Manager;
+}
+
 namespace Weapon {
 	
 	class BaseWeapon {
 	public:
+		/// @brief Projectile管理先を指定して武器を構築
+		/// @param projectileManager 武器が生成するProjectileの管理先
+		explicit BaseWeapon(Projectile::Manager& projectileManager);
+
 		/// @brief 武器のデストラクタ
 		~BaseWeapon();
 
@@ -143,6 +150,8 @@ namespace Weapon {
 		UpgradeStatus status_;
 		StatusEffectUpgradeStatus statusEffectUpgrades_;
 		
+		Projectile::Manager& projectileManager_;
+
 		// 武器の種類
 		Projectile::Type type_ = Projectile::Type::None;
 		std::uint64_t weaponId_ = 0;

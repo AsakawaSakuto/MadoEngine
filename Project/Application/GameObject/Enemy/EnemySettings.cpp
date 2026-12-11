@@ -336,11 +336,6 @@ namespace {
 
 namespace Enemy {
 
-	Settings& Settings::GetInstance() {
-		static Settings instance;
-		return instance;
-	}
-
 	Settings::Settings() {
 		ResetToDefaults();
 	}

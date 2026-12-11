@@ -1,5 +1,4 @@
 #include "WeaponInventory.h"
-#include "Projectile/ProjectileManager.h"
 #include "Utility/Logger/Logger.h"
 #ifdef USE_IMGUI
 #include "ImGuiHeaders.h"
@@ -11,6 +10,8 @@
 
 namespace Weapon {
 	
+	Inventory::Inventory(Projectile::Manager& projectileManager) : projectileManager_(projectileManager) {}
+
 	void Inventory::Initialize(Projectile::Type type, int slotCount) {
 		slotCount_ = slotCount;
 		weapons_.clear();
@@ -95,7 +96,7 @@ namespace Weapon {
 		// スロット順を維持するため先頭の空き領域へ追加
 		for (std::size_t slotIndex = 0; slotIndex < weapons_.size(); ++slotIndex) {
 			if (!weapons_[slotIndex] || weapons_[slotIndex]->GetProjectileType() == Projectile::Type::None) {
-				auto weapon = std::make_unique<BaseWeapon>();
+				auto weapon = std::make_unique<BaseWeapon>(projectileManager_);
 				if (!weapon->Initialize(type, static_cast<int>(slotIndex))) {
 					Logger::Output("[Application] 武器の初期化に失敗したため追加を中止しました: " + ProjectileTypeToString(type), Logger::Level::Error);
 					return false;

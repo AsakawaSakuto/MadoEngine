@@ -73,9 +73,8 @@ namespace Enemy {
 	/// @brief EnemyStatusとWave設定の保持とJson永続化を管理するクラス
 	class Settings final {
 	public:
-		/// @brief Enemy設定の共有Instanceを取得
-		/// @return Enemy設定の共有Instance
-		static Settings& GetInstance();
+		/// @brief 既定値を保持したEnemy設定を構築
+		Settings();
 
 		Settings(const Settings&) = delete;
 		Settings& operator=(const Settings&) = delete;
@@ -151,8 +150,6 @@ namespace Enemy {
 		bool RemoveWave(std::size_t index);
 
 	private:
-		/// @brief 既定値を保持したEnemy設定を構築
-		Settings();
 
 		/// @brief Enemy種類を設定配列の位置へ変換
 		/// @param type 変換するEnemy種類

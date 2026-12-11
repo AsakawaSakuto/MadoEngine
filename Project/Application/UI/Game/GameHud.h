@@ -48,6 +48,10 @@ namespace UI::Game {
 	/// @brief ゲーム中の常設HUDとイベント通知表示の所有と更新
 	class GameHud final {
 	public:
+		/// @brief 状態異常の表示設定を指定してHUDを構築
+		/// @param visualSettings Enemyの外観と共通の状態異常表示設定
+		explicit GameHud(Enemy::StatusEffect::VisualSettings& visualSettings);
+
 		/// @brief 報酬選択UIより先に常設HUDを初期化
 		/// @param weaponSlotCount 表示する武器スロット数
 		/// @param relicSystem 所持レリックの初期表示元

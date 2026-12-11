@@ -71,6 +71,8 @@ namespace Enemy {
 		}
 	} // namespace
 
+	Editor::Editor(Settings& settings) : settings_(settings) {}
+
 	void Editor::Initialize(Spawner* spawner, Manager* manager) {
 		spawner_ = spawner;
 		manager_ = manager;
@@ -79,7 +81,7 @@ namespace Enemy {
 	}
 
 	void Editor::DrawImGui() {
-		Settings& settings = Settings::GetInstance();
+		Settings& settings = settings_;
 		bool settingsChanged = false;
 
 		ImGui::SetNextWindowSize(ImVec2(680.0f, 760.0f), ImGuiCond_FirstUseEver);
@@ -125,7 +127,7 @@ namespace Enemy {
 	}
 
 	bool Editor::DrawEnemyStatus() {
-		Settings& settings = Settings::GetInstance();
+		Settings& settings = settings_;
 		bool settingsChanged = false;
 
 		ImGui::SetNextItemWidth(220.0f);
@@ -189,7 +191,7 @@ namespace Enemy {
 	}
 
 	bool Editor::DrawEnemySpawner() {
-		Settings& settings = Settings::GetInstance();
+		Settings& settings = settings_;
 		bool settingsChanged = false;
 
 		ImGui::SeparatorText("実行状態");
@@ -319,7 +321,7 @@ namespace Enemy {
 				"開始時間", &wave.startTime, 0.1f, 0.0f, 86400.0f, "%.1f秒");
 			settingsChanged |= ImGui::DragFloat(
 				"終了時間", &wave.endTime, 0.1f, 0.0f, 86400.0f, "%.1f秒");
-			if (HasOverlappingWave(Settings::GetInstance().GetWaves(), index)) {
+			if (HasOverlappingWave(settings_.GetWaves(), index)) {
 				ImGui::TextColored(ImVec4(1.0f, 0.65f, 0.2f, 1.0f), "他Waveと時間帯が重複");
 			}
 

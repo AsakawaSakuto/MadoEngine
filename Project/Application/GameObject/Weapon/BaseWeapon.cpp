@@ -1,4 +1,5 @@
 #include "BaseWeapon.h"
+#include "Projectile/ProjectileManager.h"
 #include "WeaponStatusJson.h"
 #include "Utility/Json/Core/JsonFile.h"
 #include "Utility/Logger/Logger.h"
@@ -67,9 +68,13 @@ namespace Weapon {
 		}
 	}
 
+	BaseWeapon::BaseWeapon(Projectile::Manager& projectileManager) : projectileManager_(projectileManager) {}
+
 	BaseWeapon::~BaseWeapon() {
+
+		// 常時展開型の装備を外した場合のみ残存Projectileの破棄を予約
 		if (Projectile::IsPersistentWeaponType(type_)) {
-			Projectile::Manager::GetInstance().RemoveProjectilesBySourceWeaponId(weaponId_);
+			projectileManager_.RemoveProjectilesBySourceWeaponId(weaponId_);
 		}
 	}
 
@@ -305,7 +310,7 @@ namespace Weapon {
 		}
 
 		Projectile::InitializeDesc context = CreateProjectileInitializeDesc(ownerPosition, ownerPosition, modifiers);
-		const bool wasCreated = Projectile::Manager::GetInstance().SynchronizePersistentProjectile(type_, context);
+		const bool wasCreated = projectileManager_.SynchronizePersistentProjectile(type_, context);
 		if (wasCreated) {
 			++projectileCount_;
 		}
@@ -340,7 +345,7 @@ namespace Weapon {
 			const Vector3& targetPosition = targetPositions[targetIndex];
 			Projectile::InitializeDesc context = CreateProjectileInitializeDesc(ownerPosition, targetPosition, modifiers, ownerUpDirection);
 
-			Projectile::Manager::GetInstance().AddProjectile(type_, context);
+			projectileManager_.AddProjectile(type_, context);
 			wasFiredThisFrame_ = true;
 
 			// Swordの連射分は一つのProjectileの連続回転へ集約

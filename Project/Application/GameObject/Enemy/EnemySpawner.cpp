@@ -1,5 +1,4 @@
 #include "EnemySpawner.h"
-#include "EnemyFactory.h"
 #include "GameObject/Player/Player.h"
 #include "Utility/Collider/MyCollider.h"
 #include "Utility/Logger/Logger.h"
@@ -47,6 +46,8 @@ namespace {
 } // namespace
 
 namespace Enemy {
+
+	Spawner::Spawner(const Settings& settings) : settings_(settings) {}
 
 	void Spawner::Initialize(Player::Base* player, Manager* enemyManager, SceneType sceneType, float timeLimit) {
 		player_ = player;
@@ -162,10 +163,10 @@ namespace Enemy {
 
 			// 制限時間到達後は通常Waveの時間帯に関係なくBonus Waveを最優先
 			outIndex = kBonusWaveIndex;
-			return &Settings::GetInstance().GetBonusWaveSettings();
+			return &settings_.GetBonusWaveSettings();
 		}
 
-		const std::vector<WaveSettings>& waves = Settings::GetInstance().GetWaves();
+		const std::vector<WaveSettings>& waves = settings_.GetWaves();
 		const WaveSettings* selectedWave = nullptr;
 		float selectedStartTime = -1.0f;
 		outIndex = kInvalidWaveIndex;
@@ -187,7 +188,7 @@ namespace Enemy {
 	}
 
 	void Spawner::UpdateStatIncreases(float previousElapsedTime) {
-		const std::vector<WaveSettings>& waves = Settings::GetInstance().GetWaves();
+		const std::vector<WaveSettings>& waves = settings_.GetWaves();
 		float segmentStartTime = previousElapsedTime;
 		if (previousElapsedTime < timeLimit_ && elapsedTime_ >= timeLimit_) {
 
@@ -250,7 +251,7 @@ namespace Enemy {
 		if (activeWaveIndex_ == kBonusWaveIndex) {
 
 			// 通常Waveの時間を含めず、Bonus Wave開始後に完了した周期だけを生成数へ加算
-			const TimedSpawnCountIncreaseSettings& increase = Settings::GetInstance().GetBonusWaveSettings().spawnCountIncrease;
+			const TimedSpawnCountIncreaseSettings& increase = settings_.GetBonusWaveSettings().spawnCountIncrease;
 			const double interval = (std::max)(0.01, static_cast<double>(increase.interval));
 			const double bonusElapsedTime = (std::max)(0.0, static_cast<double>(spawnTime) - timeLimit_);
 			const double completedIntervals = std::floor(bonusElapsedTime / interval);
@@ -263,7 +264,7 @@ namespace Enemy {
 	}
 
 	std::uint32_t Spawner::SpawnBatch(const WaveSpawnSettings& wave, std::uint32_t spawnCount) {
-		const std::size_t maxAliveEnemies = Settings::GetInstance().GetMaxAliveEnemies();
+		const std::size_t maxAliveEnemies = settings_.GetMaxAliveEnemies();
 		if (!enemyManager_ || spawnCount == 0 || enemyManager_->GetEnemyCount() >= maxAliveEnemies) {
 			return 0;
 		}
@@ -393,7 +394,7 @@ namespace Enemy {
 	}
 
 	Data::Status Spawner::CalculateSpawnStatus(Data::Type type) const {
-		Data::Status status = Factory::CreateDefaultStatus(type);
+		Data::Status status = settings_.GetTypeSettings(type).status;
 
 		// 通常Wave群またはBonus Waveで蓄積した加算分をEnemy種類ごとの基礎能力値へ新規生成時だけ適用
 		status.currentHealth = ApplyStatIncrease(status.currentHealth, accumulatedHealthIncrease_);

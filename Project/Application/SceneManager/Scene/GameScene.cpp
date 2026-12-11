@@ -1,7 +1,6 @@
 #include "GameScene.h"
 #include "Audio/MyAudio.h"
 #include "GameObject/Combat/DamageEvent.h"
-#include "GameObject/DropObject/DropObjectManager.h"
 #include "Input/MyInput.h"
 #include "Render/PostEffectManager.h"
 #include "Utility/Logger/Logger.h"
@@ -52,7 +51,13 @@ namespace {
 }
 
 GameScene::GameScene(SceneSharedData& sceneSharedData)
-	: sceneSharedData_(sceneSharedData) {}
+	: sceneSharedData_(sceneSharedData),
+	  enemyManager_(enemySettings_, enemyVisualSettings_,
+		  [this](const Vector3& position, Enemy::Data::BonusType bonusType) {
+			  SpawnEnemyDeathRewards(position, bonusType);
+		  }),
+	  enemySpawner_(enemySettings_),
+	  hud_(enemyVisualSettings_) {}
 
 GameScene::~GameScene() {}
 
@@ -66,7 +71,7 @@ void GameScene::Initialize() {
 	isSceneRestartRequested_ = false;
 
 	Logger::Output("ゲームシーンを初期化しました", Logger::Level::Application);
-	Enemy::Settings::GetInstance().LoadOrCreate();
+	enemySettings_.LoadOrCreate();
 
 	gameCameraController_.Initialize(cameraManager_);
 
@@ -91,15 +96,14 @@ void GameScene::Initialize() {
 	SynchronizePlayerPointLight();
 
 	// 大量撃破時の生成負荷を読み込み時へ移してExp512枠とMoney128枠を事前確保
-	DropObject::Manager::GetInstance().Initialize();
+	dropObjectManager_.Initialize();
 
-	enemyManager_ = std::make_unique<Enemy::Manager>();
-	enemyManager_->Initialize(player_.get());
-	enemySpawner_ = std::make_unique<Enemy::Spawner>();
-	enemySpawner_->Initialize(player_.get(), enemyManager_.get(), SceneType::Game, kGameSceneTimeLimit);
+	// Playerの初期配置とManagerの準備が済んでからSpawnerへ参照を設定
+	enemyManager_.Initialize(player_.get());
+	enemySpawner_.Initialize(player_.get(), &enemyManager_, SceneType::Game, kGameSceneTimeLimit);
 	SynchronizeMapDependentState();
 
-	weaponInventory_ = std::make_unique<Weapon::Inventory>();
+	weaponInventory_ = std::make_unique<Weapon::Inventory>(projectileManager_);
 
 	// Titleで決定した武器を先頭Slotへ装備してゲームを開始
 	weaponInventory_->Initialize(sceneSharedData_.GetInitialWeaponType(), weaponSlotCount_);
@@ -111,8 +115,8 @@ void GameScene::Initialize() {
 		Logger::Output("[Relic] レリックシステムの初期化に失敗", Logger::Level::Error);
 	}
 #ifdef USE_IMGUI
-	enemyEditor_ = std::make_unique<Enemy::Editor>();
-	enemyEditor_->Initialize(enemySpawner_.get(), enemyManager_.get());
+	enemyEditor_ = std::make_unique<Enemy::Editor>(enemySettings_);
+	enemyEditor_->Initialize(&enemySpawner_, &enemyManager_);
 	weaponStatusEditor_ = std::make_unique<Weapon::StatusEditor>();
 	relicEditor_.Initialize(*relicSystem_);
 #endif // USE_IMGUI
@@ -195,7 +199,7 @@ SceneType GameScene::Update(float dt) {
 	}
 
 	// Pause中も現在の判定形状を確認できるようEnemy Colliderを毎Frame登録
-	enemyManager_->DrawDebugLine();
+	enemyManager_.DrawDebugLine();
 	MyDebugLine::AddShape(std::get<AABB>(mapLimitBox_), { 1.0f,1.0f,0.0f,1.0f });
 
 	// Camera更新前に被ダメージ演出を開始し、同じFrameの描画へ反映
@@ -248,7 +252,7 @@ SceneType GameScene::Update(float dt) {
 	// Camera切り替え後の向きへ接触対象の獲得進行ゲージを同期
 	map_->UpdateInteractionGauge(cameraManager_.GetRenderCamera());
 	hud_.UpdateWorldViews(deltaTime, inGameSession_->IsPlaying(),
-		*enemyManager_, cameraManager_.GetRenderCamera());
+		enemyManager_, cameraManager_.GetRenderCamera());
 
 	// Playerの移動と衝突解決後の最終座標へライトを追従
 	SynchronizePlayerPointLight();
@@ -263,20 +267,20 @@ SceneType GameScene::Update(float dt) {
 void GameScene::UpdateGameplay(float deltaTime) {
 	playLogRecorder_.AdvancePlayTime(deltaTime);
 	player_->Update(deltaTime);
-	enemySpawner_->Update(deltaTime);
-	enemyManager_->Update(deltaTime);
+	enemySpawner_.Update(deltaTime);
+	enemyManager_.Update(deltaTime);
 
 	// Targetが存在しないFrameも常時展開型ProjectileをPlayerへ追従
 	weaponInventory_->SynchronizePersistentProjectiles(player_->GetPosition(), player_->GetTemporaryAttackMultiplier());
-	Projectile::Manager::GetInstance().Update(deltaTime, player_->GetPosition());
+	projectileManager_.Update(deltaTime, player_->GetPosition());
 
 	// 全GameObjectの移動結果へ衝突解決を適用してから接地と壁登り状態を確定
 	MyCollider::Update();
 	player_->ResolveAfterCollision();
 
 	// Playerの補間済み傾きを同じFrameのSword描画と命中判定へ反映
-	Projectile::Manager::GetInstance().SynchronizeOwnerPose(player_->GetPosition(), player_->GetUpDirection());
-	enemyManager_->ResolveAfterCollision();
+	projectileManager_.SynchronizeOwnerPose(player_->GetPosition(), player_->GetUpDirection());
+	enemyManager_.ResolveAfterCollision(projectileManager_);
 	DispatchDamageEvents();
 
 	// 全レリック上限時は支払い前に宝箱操作を拒否して一個獲得の契約を維持
@@ -295,7 +299,7 @@ void GameScene::UpdateGameplay(float deltaTime) {
 		for (Relic::PeriodicEffectType type : relicSystem_->UpdatePeriodicEffects(deltaTime)) {
 			switch (type) {
 			case Relic::PeriodicEffectType::AttractAllExp:
-				DropObject::Manager::GetInstance().AttractAllExp(player_->GetPosition());
+				dropObjectManager_.AttractAllExp(player_->GetPosition());
 				break;
 			default:
 				break;
@@ -303,11 +307,11 @@ void GameScene::UpdateGameplay(float deltaTime) {
 		}
 
 		// 死亡確定後の所持金や経験値の変化を防ぐためDrop回収を停止
-		DropObject::Manager::GetInstance().Update(deltaTime, *player_);
+		dropObjectManager_.Update(deltaTime, *player_);
 	}
 
 	// HP満タン時のHeal取得も表示できるよう、回復量と独立した取得通知をHUDへ転送
-	for (DropObject::Type type : DropObject::Manager::GetInstance().ConsumeSpecialCollectionEvents()) {
+	for (DropObject::Type type : dropObjectManager_.ConsumeSpecialCollectionEvents()) {
 		hud_.ShowDropObjectGet(type);
 	}
 
@@ -323,7 +327,7 @@ void GameScene::UpdateGameplay(float deltaTime) {
 	// 周辺区画から攻撃候補を収集し、各武器の発射時に対象を抽選
 	if (!player_->IsDead()) {
 		std::vector<Vector3> targetPositions;
-		enemyManager_->CollectNearestAttackTargetPositions(weaponInventory_->GetAttackTargetCandidateCount(), targetPositions);
+		enemyManager_.CollectNearestAttackTargetPositions(weaponInventory_->GetAttackTargetCandidateCount(), targetPositions);
 		if (!targetPositions.empty()) {
 			weaponInventory_->Update(deltaTime, player_->GetPosition(), targetPositions, player_->GetUpDirection(),
 				player_->GetTemporaryAttackMultiplier());
@@ -363,7 +367,7 @@ void GameScene::HandlePlayerDamage() {
 
 void GameScene::DispatchDamageEvents() {
 	for (const Combat::DamageEvent& event :
-		enemyManager_->ConsumeDamageEvents()) {
+		enemyManager_.ConsumeDamageEvents()) {
 
 		// ダメージ確定後のイベントから死亡音を含む一種類の効果音を選択
 		const char* damageSoundKey = ResolveEnemyDamageSoundKey(event);
@@ -380,24 +384,37 @@ void GameScene::DispatchDamageEvents() {
 	}
 }
 
+void GameScene::SpawnEnemyDeathRewards(const Vector3& position, Enemy::Data::BonusType bonusType) {
+
+	// 撃破時点で生成し、以降の当たり判定と共有乱数の消費順を維持
+	dropObjectManager_.Spawn(DropObject::Type::Exp, position);
+	dropObjectManager_.Spawn(DropObject::Type::Money, position);
+	if (bonusType == Enemy::Data::BonusType::Elite) {
+		dropObjectManager_.TrySpawnSpecial(DropObject::SpecialDropSource::EliteEnemy, position);
+	}
+}
+
 void GameScene::DispatchMapEventRequests() {
 	for (const MapEventRequest& request : map_->ConsumeEventRequests()) {
 
 		// Mapを各Game Systemへ依存させずSceneでイベント要求を仲介
 		switch (request.action) {
 		case MapEventAction::SpawnBoss:
-			enemyManager_->SpawnBoss(request.position, SceneType::Game);
+			enemyManager_.SpawnBoss(request.position, SceneType::Game);
 			break;
 		case MapEventAction::RequestRelicReward:
 			rewardSelectionController_.RequestRelicReward(*relicSystem_);
 			break;
 		case MapEventAction::AttractAllExp:
-			DropObject::Manager::GetInstance().AttractAllExp(player_->GetPosition());
+			dropObjectManager_.AttractAllExp(player_->GetPosition());
 			break;
 		case MapEventAction::RequestWeaponUpgrade:
 
 			// Anvilの利用を既存の選択待機へ接続し、所持金を消費せず強化を一回追加
 			weaponUpgradeSystem_->RequestUpgrade(*weaponInventory_);
+			break;
+		case MapEventAction::TrySpawnJarSpecialDrop:
+			dropObjectManager_.TrySpawnSpecial(DropObject::SpecialDropSource::Jar, request.position);
 			break;
 		case MapEventAction::None:
 			break;
@@ -421,7 +438,7 @@ void GameScene::UpdateHud(float dt, float deltaTime) {
 	state.gameStartProgress = inGameSession_->GetStartDelayProgress();
 	state.gamePlayElapsedTime = inGameSession_->GetExecutionTime();
 	state.killCount = playLogRecorder_.GetData().totalCombat.killCount;
-	state.enemyCount = enemyManager_->GetEnemyCount();
+	state.enemyCount = enemyManager_.GetEnemyCount();
 	state.upgradeRerollCost = weaponUpgradeSystem_->GetRerollCost();
 	state.isWallClimbGaugeVisible = player_->IsWallClimbGaugeVisible();
 	state.isWaitingUpgradeSelection = inGameSession_->IsWaitingUpgradeSelection();
@@ -494,14 +511,10 @@ bool GameScene::ApplyPendingEditorOperations() {
 	}
 
 	// 旧地形座標に依存する一時Objectを破棄して再開後の不正な衝突を防止
-	if (enemySpawner_) {
-		enemySpawner_->Clear();
-	}
-	if (enemyManager_) {
-		enemyManager_->Clear();
-	}
-	DropObject::Manager::GetInstance().Clear();
-	Projectile::Manager::GetInstance().Clear();
+	enemySpawner_.Clear();
+	enemyManager_.Clear();
+	dropObjectManager_.Clear();
+	projectileManager_.Clear();
 
 	gameSeed_ = map_->GetCurrentSeed();
 	SynchronizeMapDependentState();
@@ -542,12 +555,8 @@ void GameScene::SynchronizeMapDependentState() {
 	if (player_) {
 		player_->SetMapLimit(mapLimit);
 	}
-	if (enemyManager_) {
-		enemyManager_->SetMapLimit(mapLimit);
-	}
-	if (enemySpawner_) {
-		enemySpawner_->SetMapLimit(mapLimit);
-	}
+	enemyManager_.SetMapLimit(mapLimit);
+	enemySpawner_.SetMapLimit(mapLimit);
 }
 
 void GameScene::ApplyRelicModifiersIfChanged() {
@@ -731,15 +740,14 @@ void GameScene::Finalize() {
 	hud_.Finalize();
 
 	// Spawnerの参照先を破棄する前に生成予定とEnemy所有権を解放
-	if (enemySpawner_) {
-		enemySpawner_->Clear();
-	}
-	if (enemyManager_) {
-		enemyManager_->Clear();
-	}
+	enemySpawner_.Clear();
+	enemyManager_.Clear();
 
-	DropObject::Manager::GetInstance().Finalize();
-	Projectile::Manager::GetInstance().Clear();
+	dropObjectManager_.Finalize();
+
+	// 常時展開型武器からの破棄予約を受け付けた後にProjectileを全消去
+	weaponInventory_.reset();
+	projectileManager_.Clear();
 	MyCollider::RemoveColliderAll();
 	if (player_) {
 		player_->SetCamera(nullptr);

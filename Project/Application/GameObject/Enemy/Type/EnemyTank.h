@@ -5,6 +5,9 @@ namespace Enemy {
 
 	/// @brief 高耐久と低速移動を特徴とするTank Enemyクラス
 	class Tank final : public Base {
+	public:
+		using Base::Base;
+
 	protected:
 		/// @brief Playerへ向かうTank固有の低速追跡を更新
 		/// @param deltaTime 前フレームからの経過時間

@@ -5,6 +5,9 @@ namespace Enemy {
 
 	/// @brief Playerを継続追跡する通常Enemyクラス
 	class Normal final : public Base {
+	public:
+		using Base::Base;
+
 	protected:
 		/// @brief Playerへ向かう通常行動を更新
 		/// @param deltaTime 前フレームからの経過時間

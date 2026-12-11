@@ -4,10 +4,15 @@
 #include <string>
 
 namespace Projectile {
+	class Manager;
 
 	/// @brief 上向きの放物線を描いて目標地点へ飛ぶProjectile
 	class Bomb : public IProjectile {
 	public:
+		/// @brief 派生Projectileの管理先を指定してBombを構築
+		/// @param projectileManager 派生Projectileの管理先
+		explicit Bomb(Manager& projectileManager);
+
 		/// @brief Bombのデストラクタ
 		~Bomb() override;
 
@@ -23,6 +28,8 @@ namespace Projectile {
 		void OnDestroy() override;
 
 	private:
+		Manager& projectileManager_;
+
 		static constexpr float kArcHeightDistanceRate = 0.25f;
 		static constexpr Math::ClampRange kArcHeightRange{ 2.0f, 8.0f };
 		static constexpr float kArrivalHoldDuration = 0.1f;

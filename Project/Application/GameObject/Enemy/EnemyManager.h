@@ -12,6 +12,10 @@ namespace Player {
 	class Base;
 }
 
+namespace Projectile {
+	class Manager;
+}
+
 namespace Enemy {
 	/// @brief Enemy頭上の状態異常表示に使用する読み取り専用データ
 	struct StatusEffectDisplayData {
@@ -23,6 +27,13 @@ namespace Enemy {
 	/// @brief 生成されたEnemyの所有と一括処理を管理するクラス
 	class Manager {
 	public:
+		/// @brief Enemyの設定と撃破報酬の通知先を指定して管理クラスを構築
+		/// @param settings EnemyとWaveの共通設定
+		/// @param visualSettings 状態異常の表示設定
+		/// @param requestDeathReward 撃破報酬の生成を依頼する通知先
+		Manager(const Settings& settings, const StatusEffect::VisualSettings& visualSettings,
+			DeathRewardCallback requestDeathReward);
+
 		/// @brief Enemy::Managerを初期化
 		/// @param player Enemyとの相互作用に使用するPlayer
 		void Initialize(Player::Base* player);
@@ -41,7 +52,8 @@ namespace Enemy {
 		void Update(float deltaTime);
 
 		/// @brief Collider更新後にEnemyの衝突とダメージを一括解決
-		void ResolveAfterCollision();
+		/// @param projectileManager 命中判定に使用するProjectileの管理先
+		void ResolveAfterCollision(Projectile::Manager& projectileManager);
 
 		/// @brief 管理中のEnemyのColliderをDebugLineへ登録
 		void DrawDebugLine() const;
@@ -90,7 +102,8 @@ namespace Enemy {
 		void RemoveAttackTargetCell(const Base& enemy);
 
 		/// @brief ProjectileとEnemyの衝突結果を処理
-		void ProcessProjectileHits();
+		/// @param projectileManager 命中判定に使用するProjectileの管理先
+		void ProcessProjectileHits(Projectile::Manager& projectileManager);
 
 		/// @brief PlayerとEnemyの接触結果を処理
 		void ProcessPlayerCollisions();
@@ -101,6 +114,9 @@ namespace Enemy {
 		/// @brief 無効になったEnemyを管理対象から削除
 		void RemoveInactiveEnemies();
 
+		const Settings& settings_;
+		const StatusEffect::VisualSettings& visualSettings_;
+		DeathRewardCallback requestDeathReward_;
 		Player::Base* player_ = nullptr;
 		std::vector<std::unique_ptr<Base>> enemies_;
 		std::unordered_map<std::uint64_t, std::vector<Base*>> attackTargetCells_;

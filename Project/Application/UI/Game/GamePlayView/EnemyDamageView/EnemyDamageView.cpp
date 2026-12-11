@@ -38,6 +38,9 @@ namespace {
 
 namespace UI::Game {
 
+	EnemyDamageView::EnemyDamageView(Enemy::StatusEffect::VisualSettings& visualSettings)
+		: visualSettings_(visualSettings) {}
+
 	void EnemyDamageView::Initialize() {
 		Finalize();
 
@@ -304,14 +307,12 @@ namespace UI::Game {
 		ImGui::ColorEdit4("通常クリティカル文字色", &criticalDamageTextColor_.x);
 		ImGui::ColorEdit4("多重クリティカル1回の文字色", &firstMultiCriticalDamageTextColor_.x);
 		ImGui::ColorEdit4("多重クリティカル2回以上の文字色", &repeatedMultiCriticalDamageTextColor_.x);
-		Enemy::StatusEffect::VisualSettings& visualSettings =
-			Enemy::StatusEffect::VisualSettings::GetInstance();
 		ImGui::ColorEdit4(
 			"火傷ダメージ文字色",
-			&visualSettings.Edit(Enemy::StatusEffect::Type::Burn).damageTextColor.x);
+			&visualSettings_.Edit(Enemy::StatusEffect::Type::Burn).damageTextColor.x);
 		ImGui::ColorEdit4(
 			"毒ダメージ文字色",
-			&visualSettings.Edit(Enemy::StatusEffect::Type::Poison).damageTextColor.x);
+			&visualSettings_.Edit(Enemy::StatusEffect::Type::Poison).damageTextColor.x);
 
 		// 手入力を含む調整値をUpdate内の除算と補間が安全な範囲へ制限
 		displayLifeTime_ = std::clamp(displayLifeTime_, 0.05f, 5.0f);
@@ -422,11 +423,9 @@ namespace UI::Game {
 		case DamageTextType::RepeatedMultiCritical:
 			return repeatedMultiCriticalDamageTextColor_;
 		case DamageTextType::Burn:
-			return Enemy::StatusEffect::VisualSettings::GetInstance()
-				.Get(Enemy::StatusEffect::Type::Burn).damageTextColor;
+			return visualSettings_.Get(Enemy::StatusEffect::Type::Burn).damageTextColor;
 		case DamageTextType::Poison:
-			return Enemy::StatusEffect::VisualSettings::GetInstance()
-				.Get(Enemy::StatusEffect::Type::Poison).damageTextColor;
+			return visualSettings_.Get(Enemy::StatusEffect::Type::Poison).damageTextColor;
 		case DamageTextType::Normal:
 		default:
 			return damageTextColor_;

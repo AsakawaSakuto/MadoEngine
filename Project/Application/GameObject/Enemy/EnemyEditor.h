@@ -13,6 +13,10 @@ namespace Enemy {
 	/// @brief EnemyStatusとEnemySpawner設定を統合編集するクラス
 	class Editor final {
 	public:
+		/// @brief 編集するEnemyとWaveの設定を指定して構築
+		/// @param settings 編集対象のEnemyとWaveの設定
+		explicit Editor(Settings& settings);
+
 		/// @brief EnemyEditorを実行中Systemへ接続
 		/// @param spawner 編集対象のEnemy Spawner
 		/// @param manager 実行状態を表示するEnemy Manager
@@ -47,6 +51,7 @@ namespace Enemy {
 		/// @return 設定が変更された場合はtrue
 		bool DrawBonusWaveSpawnSettings(BonusWaveSettings& waveSettings);
 
+		Settings& settings_;
 		Spawner* spawner_ = nullptr;
 		Manager* manager_ = nullptr;
 		Data::Type selectedType_ = Data::Type::Normal;

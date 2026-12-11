@@ -5,6 +5,9 @@ namespace Enemy {
 
 	/// @brief 低耐久と高速移動を特徴とするRunner Enemyクラス
 	class Runner final : public Base {
+	public:
+		using Base::Base;
+
 	protected:
 		/// @brief Playerへ向かうRunner固有の高速追跡を更新
 		/// @param deltaTime 前フレームからの経過時間

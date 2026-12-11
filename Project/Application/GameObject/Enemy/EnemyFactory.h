@@ -4,7 +4,7 @@
 
 namespace Enemy {
 
-	/// @brief Enemy種類に対応する具象クラスと基礎能力値を生成するFactory
+	/// @brief Enemy種類に対応する具象クラスを生成するFactory
 	class Factory final {
 	public:
 		/// @brief FactoryのInstance化を禁止
@@ -12,13 +12,12 @@ namespace Enemy {
 
 		/// @brief Enemy種類に対応する具象クラスを生成
 		/// @param type 生成するEnemyの種類
+		/// @param settings EnemyとWaveの共通設定
+		/// @param visualSettings 状態異常の表示設定
+		/// @param requestDeathReward 撃破報酬の生成を依頼する通知先
 		/// @return 生成したEnemy、未対応種類の場合はnullptr
-		static std::unique_ptr<Base> Create(Data::Type type);
-
-		/// @brief Enemy種類に対応する基礎能力値を作成
-		/// @param type 能力値を取得するEnemyの種類
-		/// @return Enemy種類に対応する基礎能力値
-		static Data::Status CreateDefaultStatus(Data::Type type);
+		static std::unique_ptr<Base> Create(Data::Type type, const Settings& settings,
+			const StatusEffect::VisualSettings& visualSettings, const DeathRewardCallback& requestDeathReward);
 	};
 
 } // namespace Enemy

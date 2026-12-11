@@ -5,6 +5,9 @@ namespace Enemy {
 
 	/// @brief Playerを継続追跡するOverTime Enemyクラス
 	class OverTime final : public Base {
+	public:
+		using Base::Base;
+
 	protected:
 		/// @brief Playerへ向かうOverTimeの追跡行動を更新
 		/// @param deltaTime 前フレームからの経過時間

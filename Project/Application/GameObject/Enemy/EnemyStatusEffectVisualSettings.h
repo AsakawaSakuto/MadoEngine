@@ -14,9 +14,8 @@ namespace Enemy::StatusEffect {
 	/// @brief 状態異常ごとの表示設定を一元管理するクラス
 	class VisualSettings final {
 	public:
-		/// @brief 状態異常表示設定の共有インスタンスを取得
-		/// @return 状態異常表示設定の共有インスタンス
-		static VisualSettings& GetInstance();
+		/// @brief 状態異常表示設定を既定値で初期化
+		VisualSettings();
 
 		/// @brief 指定した状態異常の表示設定を取得
 		/// @param type 取得対象の状態異常
@@ -29,8 +28,6 @@ namespace Enemy::StatusEffect {
 		VisualStyle& Edit(Type type);
 
 	private:
-		/// @brief 状態異常表示設定を既定値で初期化
-		VisualSettings();
 
 		std::array<VisualStyle, kTypeCount> styles_;
 		VisualStyle fallbackStyle_;

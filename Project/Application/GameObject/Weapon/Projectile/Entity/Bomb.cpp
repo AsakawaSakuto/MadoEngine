@@ -6,6 +6,8 @@
 
 namespace Projectile {
 
+	Bomb::Bomb(Manager& projectileManager) : projectileManager_(projectileManager) {}
+
 	Bomb::~Bomb() {
 		if (!objectName_.empty()) {
 			MyCollider::RemoveCollider(objectName_);
@@ -112,7 +114,7 @@ namespace Projectile {
 		context.statusEffects = statusEffects_;
 		context.explosionDamageDecreaseRate = 1.0f;
 		context.explosionRadius = sizeRate_;
-		Projectile::Manager::GetInstance().AddProjectile(Projectile::Type::Explosion, context);
+		projectileManager_.AddProjectile(Projectile::Type::Explosion, context);
 
 		// FireBallと同じ爆発表現を消滅地点に一回だけ再生
 		MadoEngine::Particle::PlayDesc desc;

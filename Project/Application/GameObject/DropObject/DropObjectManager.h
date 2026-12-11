@@ -15,10 +15,6 @@ namespace DropObject {
 	class Manager {
 	public:
 
-		/// @brief DropObjectの管理Instanceを取得
-		/// @return DropObjectの管理Instance
-		static Manager& GetInstance();
-
 		/// @brief Exp用512枠、Money用128枠、特殊4種類共用16枠のModelとColliderを事前確保
 		void Initialize();
 

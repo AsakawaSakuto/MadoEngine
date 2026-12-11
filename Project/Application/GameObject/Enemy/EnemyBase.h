@@ -4,6 +4,7 @@
 #include "EnemyMovement.h"
 #include "EnemyStatus.h"
 #include <cstdint>
+#include <functional>
 #include <optional>
 #include <string>
 #include <unordered_map>
@@ -14,6 +15,14 @@ namespace Player {
 }
 
 namespace Enemy {
+	class Settings;
+
+	namespace StatusEffect {
+		class VisualSettings;
+	}
+
+	/// @brief Enemy撃破時の報酬生成を依頼する通知
+	using DeathRewardCallback = std::function<void(const Vector3&, Data::BonusType)>;
 
 	/// @brief Enemyが死亡状態へ移行した理由
 	enum class DeathReason {
@@ -56,6 +65,13 @@ namespace Enemy {
 	/// @brief Enemy単体の共通状態と振る舞いを管理する基底クラス
 	class Base : public IGameObject {
 	public:
+		/// @brief Enemyの設定と撃破報酬の通知先を指定して構築
+		/// @param settings EnemyとWaveの共通設定
+		/// @param visualSettings 状態異常の表示設定
+		/// @param requestDeathReward 撃破報酬の生成を依頼する通知先
+		Base(const Settings& settings, const StatusEffect::VisualSettings& visualSettings,
+			const DeathRewardCallback& requestDeathReward);
+
 		/// @brief Enemy::Baseを破棄
 		~Base() override;
 
@@ -187,6 +203,10 @@ namespace Enemy {
 		float GetPower() const { return status_.power; }
 
 	protected:
+		/// @brief Enemyの共通設定を取得
+		/// @return EnemyとWaveの共通設定
+		const Settings& GetSettings() const { return settings_; }
+
 		/// @brief Enemy種類固有の初期状態を設定
 		virtual void OnInitialized() {}
 
@@ -232,6 +252,10 @@ namespace Enemy {
 		Vector3 GetTargetPlayerPosition() const;
 
 	private:
+		const Settings& settings_;
+		const StatusEffect::VisualSettings& visualSettings_;
+		DeathRewardCallback requestDeathReward_;
+
 		/// @brief 検証済みのダメージをEnemyのHPへ適用
 		/// @param resolvedDamage 補正計算後のダメージ量
 		/// @param isCritical クリティカルダメージの場合はtrue
@@ -255,9 +279,6 @@ namespace Enemy {
 		/// @brief 種類別表示色、状態異常色、被ダメージFlashを敵Modelへ反映
 		/// @param deltaTime 前フレームからの経過時間
 		void UpdateAppearance(float deltaTime);
-
-		/// @brief 死亡報酬を生成
-		void SpawnDeathReward();
 
 		/// @brief 地中から地表面までの出現移動を更新
 		/// @param deltaTime 前フレームからの経過時間
@@ -308,7 +329,6 @@ namespace Enemy {
 		bool isActive_ = true;
 		bool isEmerging_ = false;
 		bool areCollidersRegistered_ = false;
-		bool isDeathRewardSpawned_ = false;
 		bool isReleased_ = false;
 	};
 } // namespace Enemy

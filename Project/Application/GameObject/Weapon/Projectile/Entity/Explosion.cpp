@@ -3,7 +3,7 @@
 
 namespace Projectile {
 
-	void Explosion::SpawnFromProjectile(const IProjectile& source, float radius, float damageRate) {
+	void Explosion::SpawnFromProjectile(Manager& projectileManager, const IProjectile& source, float radius, float damageRate) {
 
 		// 元の弾が消滅しても攻撃情報と即死の当落を使えるよう生成要求へ値をコピー
 		InitializeDesc context{};
@@ -19,7 +19,7 @@ namespace Projectile {
 		context.statusEffects = source.GetStatusEffects();
 		context.explosionDamageDecreaseRate = damageRate;
 		context.explosionRadius = radius;
-		Manager::GetInstance().AddProjectile(Type::Explosion, context);
+		projectileManager.AddProjectile(Type::Explosion, context);
 
 		MadoEngine::Particle::PlayDesc desc;
 		desc.transform.translate = context.ownerPosition;

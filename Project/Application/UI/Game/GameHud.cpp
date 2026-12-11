@@ -101,6 +101,8 @@ namespace UI::Game {
 		timer_.Reset();
 	}
 
+	GameHud::GameHud(Enemy::StatusEffect::VisualSettings& visualSettings) : enemyDamageView_(visualSettings) {}
+
 	void GameHud::Initialize(int weaponSlotCount, const Relic::System& relicSystem,
 		const MapMiniMapData& miniMapData, std::uint32_t gameSeed) {
 		controllerInputFeedback_.Reset();

@@ -17,6 +17,7 @@ enum class MapEventAction {
 	RequestRelicReward,
 	AttractAllExp,
 	RequestWeaponUpgrade,
+	TrySpawnJarSpecialDrop,
 	Count,
 };
 

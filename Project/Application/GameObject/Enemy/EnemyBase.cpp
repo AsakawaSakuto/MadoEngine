@@ -2,7 +2,6 @@
 #include "EnemySettings.h"
 #include "EnemyStatusEffectVisualSettings.h"
 #include "GameObject/Combat/ProjectileDamage.h"
-#include "GameObject/DropObject/DropObjectManager.h"
 #include "GameObject/Player/Player.h"
 #include "Render/Object/3d/EffectSequence/EffectSequenceSystem.h"
 #include "Utility/Random.h"
@@ -64,19 +63,24 @@ namespace Enemy {
 		/// @brief Enemy基礎色へ有効な状態異常の色係数を合成
 		/// @param baseColor Enemy種類ごとの基礎色
 		/// @param controller 状態異常の管理Controller
+		/// @param visualSettings 状態異常の表示設定
 		/// @return 状態異常色を乗算した表示色
 		Vector4 ApplyStatusEffectColorMultipliers(
 			const Vector4& baseColor,
-			const StatusEffect::Controller& controller) {
+			const StatusEffect::Controller& controller,
+			const StatusEffect::VisualSettings& visualSettings) {
 			Vector4 result = baseColor;
+
+			// HUDと共通の色設定から、現在有効な状態異常の係数だけを合成
 			for (std::size_t index = 0; index < StatusEffect::kTypeCount; ++index) {
 				const StatusEffect::Type type = static_cast<StatusEffect::Type>(index);
 				if (!controller.IsActive(type)) {
 					continue;
 				}
 
-				// 複数状態を同時に識別できるよう単一色への置換ではなく係数を順番に合成
-				result *= StatusEffect::VisualSettings::GetInstance().Get(type).enemyColorMultiplier;
+
+				// 複数状態を同時に識別できるよう係数を順番に合成
+				result *= visualSettings.Get(type).enemyColorMultiplier;
 			}
 
 			// 高い色係数による表示範囲超過を防ぎAlphaはEnemy基礎色を維持
@@ -88,6 +92,10 @@ namespace Enemy {
 		}
 	}
 
+	Base::Base(const Settings& settings, const StatusEffect::VisualSettings& visualSettings,
+		const DeathRewardCallback& requestDeathReward)
+		: settings_(settings), visualSettings_(visualSettings), requestDeathReward_(requestDeathReward) {}
+
 	Base::~Base() { Release(); }
 
 	void Base::Initialize(std::uint32_t enemyId, const SpawnDesc& desc) {
@@ -96,8 +104,8 @@ namespace Enemy {
 		type_ = desc.type;
 		bonusType_ = desc.bonusType;
 		sceneType_ = desc.sceneType;
-		const TypeSettings& typeSettings = Settings::GetInstance().GetTypeSettings(type_);
-		const EliteSettings& eliteSettings = Settings::GetInstance().GetEliteSettings();
+		const TypeSettings& typeSettings = settings_.GetTypeSettings(type_);
+		const EliteSettings& eliteSettings = settings_.GetEliteSettings();
 		if (bonusType_ == Data::BonusType::Elite) {
 			bodyScaleMultiplier_ = eliteSettings.bodyScaleMultiplier;
 		} else {
@@ -117,7 +125,6 @@ namespace Enemy {
 		isActive_ = status_.currentHealth > 0.0f;
 		isEmerging_ = false;
 		areCollidersRegistered_ = false;
-		isDeathRewardSpawned_ = false;
 		isReleased_ = false;
 		transform_.translate = desc.position;
 		transform_.rotate = {};
@@ -391,7 +398,7 @@ namespace Enemy {
 		// 範囲外削除と区別し、撃破されたEnemyだけに死亡演出と報酬を一度生成
 		if (reason == DeathReason::Defeated) {
 			PlayDeathEffect();
-			SpawnDeathReward();
+			requestDeathReward_(transform_.translate, bonusType_);
 		}
 	}
 
@@ -479,7 +486,7 @@ namespace Enemy {
 	}
 
 	void Base::UpdateAppearance(float deltaTime) {
-		const Vector4 baseColor = Settings::GetInstance().GetTypeSettings(type_).color;
+		const Vector4 baseColor = settings_.GetTypeSettings(type_).color;
 		if (damageFlashRemainingTime_ > 0.0f) {
 
 			// 通常色のAnimationより被弾Flashを優先して表示
@@ -497,25 +504,8 @@ namespace Enemy {
 
 			// 点滅終了時に現在有効な状態異常を反映した通常表示へ復帰
 			model->SetColorOverride(std::nullopt);
-			model->SetColor(ApplyStatusEffectColorMultipliers(baseColor, statusEffectController_));
+			model->SetColor(ApplyStatusEffectColorMultipliers(baseColor, statusEffectController_, visualSettings_));
 		}
-	}
-
-	void Base::SpawnDeathReward() {
-
-		// Killの重複呼び出しで報酬Dropが複製されないよう一度だけ生成
-		if (isDeathRewardSpawned_) {
-			return;
-		}
-
-		DropObject::Manager::GetInstance().Spawn(DropObject::Type::Exp, transform_.translate);
-		DropObject::Manager::GetInstance().Spawn(DropObject::Type::Money, transform_.translate);
-
-		// Elite属性の撃破時だけ追加報酬を一度抽選し、通常敵や範囲外削除からの出現を防止
-		if (bonusType_ == Data::BonusType::Elite) {
-			DropObject::Manager::GetInstance().TrySpawnSpecial(DropObject::SpecialDropSource::EliteEnemy, transform_.translate);
-		}
-		isDeathRewardSpawned_ = true;
 	}
 
 	void Base::UpdateEmergence(float deltaTime) {
@@ -590,7 +580,7 @@ namespace Enemy {
 
 		if (Model* eliteMarkerModel = MyModel::TryGet(eliteMarkerModel_)) {
 			const AABB& hitCollider = std::get<AABB>(hitAABB_);
-			const EliteSettings& eliteSettings = Settings::GetInstance().GetEliteSettings();
+			const EliteSettings& eliteSettings = settings_.GetEliteSettings();
 
 			// 種類ごとに異なる被弾Collider上端を頭上基準としてMarker位置を追従
 			eliteMarkerModel->SetPosition(

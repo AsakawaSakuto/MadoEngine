@@ -92,11 +92,6 @@ namespace Projectile {
 		}
 	}
 
-	Manager& Manager::GetInstance() {
-		static Manager instance;
-		return instance;
-	}
-
 	void Manager::Update(float deltaTime, const Vector3& ownerPosition) {
 
 		// Update中に派生Projectileが追加されてもContainerを無効化しない走査状態
@@ -199,17 +194,17 @@ namespace Projectile {
 		case Projectile::Type::Explosion:  projectile = std::make_unique<Explosion>();  break;
 		case Projectile::Type::Pistol:     projectile = std::make_unique<Pistol>();     break;
 		case Projectile::Type::Bow:        projectile = std::make_unique<Bow>();        break;
-		case Projectile::Type::Bomb:       projectile = std::make_unique<Bomb>();       break;
+		case Projectile::Type::Bomb:       projectile = std::make_unique<Bomb>(*this);       break;
 		case Projectile::Type::Trump:      projectile = std::make_unique<Trump>();      break;
 		case Projectile::Type::Eye:        projectile = std::make_unique<Eye>();        break;
-		case Projectile::Type::FireBall:   projectile = std::make_unique<FireBall>();   break;
+		case Projectile::Type::FireBall:   projectile = std::make_unique<FireBall>(*this);   break;
 		case Projectile::Type::Axe:        projectile = std::make_unique<Axe>();        break;
 		case Projectile::Type::ToxicBoots: projectile = std::make_unique<ToxicBoots>(); break;
 		case Projectile::Type::Thunder:    projectile = std::make_unique<Thunder>();    break;
 		case Projectile::Type::Hammer:     projectile = std::make_unique<Hammer>();     break;
 		case Projectile::Type::SnowCrystal: projectile = std::make_unique<SnowCrystal>(); break;
 		case Projectile::Type::Sword:       projectile = std::make_unique<Sword>();       break;
-		case Projectile::Type::Dice:        projectile = std::make_unique<Dice>();        break;
+		case Projectile::Type::Dice:        projectile = std::make_unique<Dice>(*this);        break;
 		default:
 			return;
 		}
